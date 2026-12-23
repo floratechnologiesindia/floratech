@@ -8,8 +8,11 @@ function toLastMod(...candidates) {
     const d = c instanceof Date ? c : new Date(c);
     if (!Number.isNaN(d.getTime())) return d;
   }
-  return new Date();
+  return undefined;
 }
+
+// Rebuild with the CMS so new pages are listed without a deploy.
+export const revalidate = 3600;
 
 export default async function sitemap() {
   const siteUrl = getSiteUrl();
@@ -18,19 +21,18 @@ export default async function sitemap() {
   const entries = [
     '/',
     '/services',
-    '/industries',
     '/portfolio',
+    '/industries',
+    '/about',
     '/blog',
     '/contact',
   ].map((path) => ({
     url: `${siteUrl}${path}`,
-    lastModified: new Date(),
   }));
 
   industries.forEach((i) => {
     entries.push({
       url: `${siteUrl}/industries/${i.slug}`,
-      lastModified: new Date(),
     });
   });
 

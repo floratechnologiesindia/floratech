@@ -1,297 +1,168 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import MediaFrame from '../components/MediaFrame';
-import IndustrySpotlightCarousel from '../components/IndustrySpotlightCarousel';
-import { getServices, getPortfolioList } from '../lib/api';
-import { industries, pricingPackages, trustSignals } from '../lib/siteData';
-import {
-  getIndustryImage,
-  getPortfolioImage,
-  getPricingImage,
-  getServiceImage,
-  heroImage,
-  pageImages,
-  trustImages,
-} from '../lib/imageMap';
-import { absoluteUrl, truncateMetaDescription } from '../lib/seo';
-import { REVALIDATE_SECONDS } from '../lib/api';
+import CtaBand from '../components/CtaBand';
+import FaqList from '../components/FaqList';
+import ServiceList from '../components/ServiceList';
+import WorkGallery from '../components/WorkGallery';
+import WorkIndex from '../components/WorkIndex';
+import { getPortfolioList, getServices, REVALIDATE_SECONDS } from '../lib/api';
+import { arrangeCases } from '../lib/portfolio';
+import { industries, pricingPackages } from '../lib/siteData';
+import { buildDetailMetadata } from '../lib/seo';
 
 export const revalidate = REVALIDATE_SECONDS;
 
-export const metadata = {
-  title: 'Naturally Intelligent Digital Solutions for MSMEs, Startups & Researchers',
-  description: truncateMetaDescription(
-    'We empower MSMEs, startups, researchers, and global clients with websites, e-commerce, AI chatbots, blockchain, CRM/LMS SaaS, and SEO—built for growth and trust.',
-    165
-  ),
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: 'Flora Technologies — Naturally Intelligent Digital Solutions',
-    description: truncateMetaDescription(
-      'Websites, e-commerce, AI, blockchain, SaaS platforms, and SEO for MSMEs and researchers.',
-      160
-    ),
-    url: absoluteUrl('/'),
-    type: 'website',
-    images: [{ url: heroImage.src, width: 1200, height: 630, alt: heroImage.alt }],
+export const metadata = buildDetailMetadata({
+  path: '/',
+  title: 'Website, Software and AI Development in India',
+  description:
+    'Flora Technologies builds websites, online stores, learning platforms and AI chatbots for small businesses, educators and researchers in India. Free consultation.',
+});
+
+const steps = [
+  { title: 'Talk', text: 'A free consultation about your business, your customers and what you want the project to do.' },
+  { title: 'Plan', text: 'We agree the pages, features, timeline and cost before any work begins.' },
+  { title: 'Build', text: 'We design and develop in stages, and you review the work as it takes shape.' },
+  { title: 'Launch', text: 'We put it live, check that it works, and stay available for changes and support.' },
+];
+
+const faqs = [
+  {
+    q: 'How much does a website cost?',
+    a: 'Our Starter package is ₹45,000 for a business website with core pages, a contact form and hosting guidance. Growth, at ₹95,000, adds SEO, CRM integration and analytics. Larger platforms are quoted after a free consultation.',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Flora Technologies — Naturally Intelligent',
-    description: truncateMetaDescription(
-      'Digital solutions for MSMEs, startups, and researchers—websites, AI, blockchain, SEO.',
-      160
-    ),
-    images: [heroImage.src],
+  {
+    q: 'Can I update the website myself?',
+    a: 'Yes, if you ask for it. We can set up an admin panel where you edit text, images, products or articles without touching code.',
   },
-};
+  {
+    q: 'Do you build WhatsApp chatbots?',
+    a: 'Yes. We build chatbots for WhatsApp, websites and internal systems. They can answer common questions, collect lead details and hand over to your team.',
+  },
+  {
+    q: 'Do you work with clients outside India?',
+    a: 'Yes. We are based in India and work with clients elsewhere online, by email and video call.',
+  },
+];
 
 export default async function HomePage() {
   const [services, portfolio] = await Promise.all([getServices(), getPortfolioList()]);
-  const heroServices = services.slice(0, 5);
-  const phdService = services.find((s) => s.slug === 'phd-scientist-portfolio-websites');
-
-  const spotlightSlugs = ['msmes', 'startups', 'blockchain-technologies'];
-  const industrySpotlightSlides = spotlightSlugs
-    .map((slug) => industries.find((ind) => ind.slug === slug))
-    .filter(Boolean)
-    .map((item) => {
-      const img = getIndustryImage(item.slug);
-      return {
-        type: 'industry',
-        title: item.title,
-        slug: item.slug,
-        description: item.description,
-        detail: item.detail,
-        imageSrc: img.src,
-        imageAlt: img.alt,
-      };
-    });
-
-  const spotlightSlides = [
-    ...industrySpotlightSlides,
-    ...(phdService
-      ? [
-          {
-            type: 'phd',
-            title: 'PhD & scientist portfolios',
-            subtitle:
-              'Showcase publications, research themes, conferences, and collaborations with a globally accessible, professional presence.',
-            details: phdService.details,
-            serviceSlug: phdService.slug,
-            imageSrc: pageImages.phdSection.src,
-            imageAlt: pageImages.phdSection.alt,
-          },
-        ]
-      : []),
-  ];
+  const { shown, rest } = arrangeCases(portfolio);
 
   return (
-    <section className="page-shell">
-      <div className="hero-panel">
-        <div className="hero-copy">
-          <span className="eyebrow">Flora Technologies</span>
-          <h1>Naturally Intelligent Digital Solutions for Growing Businesses</h1>
-          <p>
-            We empower MSMEs, startups, researchers, and global clients with websites, AI platforms, blockchain, and
-            SEO strategies designed to scale.
-          </p>
-          <div className="hero-actions">
-            <Link href="/contact" className="button button-primary">
-              Get Free Consultation
-            </Link>
-            <Link href="/services" className="button button-secondary">
-              Start Your Project
-            </Link>
-          </div>
-        </div>
-        <div className="hero-side glass-card card-media-top">
-          <MediaFrame
-            src={heroImage.src}
-            alt={heroImage.alt}
-            variant="hero"
-            priority
-            sizes="(max-width: 900px) 100vw, 420px"
-          />
-          <h2>Trusted Digital Growth</h2>
-          <p>Launch faster with modern UX, performance optimization, and a conversion-first digital strategy.</p>
-          <div className="metrics-grid">
-            <div>
-              <strong>24/7</strong>
-              <span>Automation support</span>
-            </div>
-            <div>
-              <strong>MSME</strong>
-              <span>Focus & affordability</span>
-            </div>
-            <div>
-              <strong>PhD</strong>
-              <span>Portfolio expertise</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <section className="section-block">
-        <div className="section-heading">
-          <p className="eyebrow">Why teams choose us</p>
-          <h2>Signals you can trust</h2>
-        </div>
-        <div className="grid trust-grid">
-          {trustSignals.map((item, i) => {
-            const img = trustImages[i];
-            return (
-              <article key={item.title} className="glass-card service-card card-media-top">
-                {img && (
-                  <MediaFrame src={img.src} alt={img.alt} variant="tall" sizes="(max-width: 900px) 100vw, 360px" />
-                )}
-                <h3>{item.title}</h3>
-                <p>{item.detail}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="section-block">
-        <div className="section-heading">
-          <p className="eyebrow">Our Services</p>
-          <h2>Solutions built for business growth</h2>
-        </div>
-        <div className="grid cards-grid">
-          {heroServices.map((service) => {
-            const fallback = getServiceImage(service.slug);
-            const img = {
-              src: service.imageUrl || fallback.src,
-              alt: service.imageAlt || fallback.alt,
-            };
-            return (
-              <article key={service.slug} className="service-card glass-card card-media-top">
-                <MediaFrame src={img.src} alt={img.alt} variant="tall" sizes="(max-width: 900px) 100vw, 520px" />
-                <h3>{service.title}</h3>
-                <p>{service.summary}</p>
-                <Link href={`/services/${service.slug}`} className="link-text">
-                  Learn more
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-        <p style={{ marginTop: '1.5rem' }}>
-          <Link href="/services" className="link-text">
-            View all services
-          </Link>
-        </p>
-      </section>
-
-      {spotlightSlides.length > 0 && (
-        <section className="section-block alt-block phd-highlight home-industry-spotlight">
-          <div className="section-heading">
-            <p className="eyebrow">Who we work with</p>
-            <h2>MSMEs, startups, blockchain teams, and PhD portfolios</h2>
-            <p>
-              The same craft and care across every audience—scroll the carousel to see how we tailor digital foundations
-              for growth, innovation, and research credibility.
+    <>
+      <section className="hero">
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <h1>Websites, software and AI for growing businesses</h1>
+            <p className="lead">
+              Flora Technologies designs and builds websites, online stores, learning platforms and AI chatbots for
+              small businesses, educators and researchers in India and abroad.
             </p>
+            <div className="actions">
+              <Link href="/contact" className="button button-light">
+                Book a free consultation
+              </Link>
+              <Link href="/portfolio" className="button button-outline-light">
+                See our work
+              </Link>
+            </div>
           </div>
-          <IndustrySpotlightCarousel slides={spotlightSlides} />
-        </section>
-      )}
-
-      <section className="section-block alt-block">
-        <div className="section-heading">
-          <p className="eyebrow">Industries</p>
-          <h2>Digital services tailored to your business type</h2>
+          <div className="hero-tree" aria-hidden="true" />
         </div>
-        <div className="grid industry-grid">
-          {industries.map((item) => {
-            const img = getIndustryImage(item.slug);
-            return (
-              <div key={item.slug} className="industry-card glass-card card-media-top">
-                <MediaFrame src={img.src} alt={img.alt} variant="tall" sizes="(max-width: 900px) 100vw, 520px" />
-                <h2>{item.title}</h2>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Work you can visit</h2>
+            <p>Read how each project came together, or open the site and judge for yourself.</p>
+          </div>
+          <WorkGallery items={shown.slice(0, 4)} />
+          <WorkIndex items={[...shown.slice(4), ...rest]} />
+        </div>
+      </section>
+
+      <section className="section section-tint">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>What we do</h2>
+            <p>Start with one service, or bring us a project that needs several.</p>
+          </div>
+          <ServiceList services={services} />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap split">
+          <div className="section-head">
+            <h2>Who we help</h2>
+            <p>The questions differ from one kind of client to the next, so the starting point does too.</p>
+          </div>
+          <ul className="audience-list">
+            {industries.map((item) => (
+              <li key={item.slug}>
+                <h3>
+                  <Link href={`/industries/${item.slug}`}>{item.title}</Link>
+                </h3>
                 <p>{item.description}</p>
-                <Link href={`/industries/${item.slug}`} className="link-text">
-                  Industry focus
-                </Link>
-              </div>
-            );
-          })}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section-block">
-        <div className="section-heading">
-          <p className="eyebrow">Portfolio</p>
-          <h2>Selected case studies</h2>
-        </div>
-        <div className="grid case-grid">
-          {portfolio.map((item) => {
-            const fallback = getPortfolioImage(item.slug);
-            const img = {
-              src: item.imageUrl || fallback.src,
-              alt: item.imageAlt || fallback.alt,
-            };
-            return (
-              <article key={item.slug} className="case-card glass-card card-media-top">
-                <MediaFrame src={img.src} alt={img.alt} variant="tall" sizes="(max-width: 900px) 100vw, 520px" />
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-                <strong>{item.result}</strong>
-                <div style={{ marginTop: '0.75rem' }}>
-                  <Link href={`/portfolio/${item.slug}`} className="link-text">
-                    Read case study
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+      <section className="section section-ruled">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>How a project runs</h2>
+          </div>
+          <ol className="steps">
+            {steps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="section-block alt-block">
-        <div className="section-heading">
-          <p className="eyebrow">Pricing</p>
-          <h2>Packages for MSMEs and growing brands</h2>
-        </div>
-        <div className="grid pricing-grid">
-          {pricingPackages.map((packageInfo) => {
-            const img = getPricingImage(packageInfo.name);
-            return (
-              <div key={packageInfo.name} className="pricing-card glass-card card-media-top">
-                <MediaFrame src={img.src} alt={img.alt} variant="tall" sizes="(max-width: 900px) 100vw, 360px" />
-                <h3>{packageInfo.name}</h3>
-                <p className="price">{packageInfo.price}</p>
+      <section className="section section-tint" id="pricing">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Pricing</h2>
+            <p>Three packages cover most projects. If yours is different, we will quote for it after a free consultation.</p>
+          </div>
+          <div className="pricing">
+            {pricingPackages.map((p) => (
+              <article key={p.name}>
+                <h3>{p.name}</h3>
+                <p className="price">{p.price}</p>
+                <p className="fit">{p.fit}</p>
                 <ul>
-                  {packageInfo.items.map((item) => (
+                  {p.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </div>
-            );
-          })}
+                <Link href="/contact" className="button button-outline">
+                  Ask about {p.name}
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="section-block cta-strip cta-strip-visual">
-        <div className="cta-strip-bg">
-          <Image
-            src={pageImages.cta.src}
-            alt=""
-            fill
-            className="cta-strip-bg-img"
-            sizes="100vw"
-            priority={false}
-          />
+      <section className="section">
+        <div className="wrap split">
+          <div className="section-head">
+            <h2>Common questions</h2>
+          </div>
+          <FaqList items={faqs} />
         </div>
-        <div className="cta-copy">
-          <p className="eyebrow">Ready to grow?</p>
-          <h2>Book your free consultation and start your digital transformation.</h2>
-        </div>
-        <Link href="/contact" className="button button-primary">
-          Get Free Consultation
-        </Link>
       </section>
-    </section>
+
+      <CtaBand />
+    </>
   );
 }

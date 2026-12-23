@@ -11,7 +11,20 @@ export function absoluteUrl(path) {
   return `${base}${p}`;
 }
 
-const DEFAULT_TITLE_SUFFIX = ' | Flora Technologies';
+const BRAND = 'Flora Technologies';
+
+/** Used for link previews on any page without its own image. */
+export const DEFAULT_OG_IMAGE = {
+  url: '/og-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'Flora Technologies: websites, software and AI for growing businesses',
+};
+
+/** Add the brand to a page title unless the CMS title already has it. */
+export function withBrand(title) {
+  return title.includes(BRAND) ? title : `${title} | ${BRAND}`;
+}
 
 /**
  * @param {string | undefined} text
@@ -56,7 +69,7 @@ export function buildDetailMetadata(opts) {
 
   const canonical = absoluteUrl(path);
   const desc = truncateMetaDescription(metaDescription || description);
-  const pageTitle = metaTitle ? `${metaTitle}${DEFAULT_TITLE_SUFFIX}` : `${title}${DEFAULT_TITLE_SUFFIX}`;
+  const pageTitle = withBrand(metaTitle || title);
   const ogTitle = metaTitle || title;
 
   /** @type {import('next').Metadata} */
@@ -76,16 +89,14 @@ export function buildDetailMetadata(opts) {
       locale: 'en_IN',
     },
     twitter: {
-      card: imageUrl ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
       title: ogTitle,
       description: desc || undefined,
     },
   };
 
-  if (imageUrl) {
-    meta.openGraph.images = [{ url: imageUrl, alt: imageAlt || ogTitle }];
-    meta.twitter.images = [imageUrl];
-  }
+  meta.openGraph.images = [imageUrl ? { url: imageUrl, alt: imageAlt || ogTitle } : DEFAULT_OG_IMAGE];
+  meta.twitter.images = [imageUrl || DEFAULT_OG_IMAGE.url];
 
   if (ogType === 'article' && publishedTime) {
     meta.openGraph.publishedTime = new Date(publishedTime).toISOString();
@@ -95,6 +106,59 @@ export function buildDetailMetadata(opts) {
   }
 
   return meta;
+}
+
+const orgRef = () => ({ '@id': `${getSiteUrl()}/#organization` });
+
+/** Site-wide identity graph. Uses Organization, not LocalBusiness, until there is a street address to publish. */
+export function siteJsonLd({ email, phoneE164 }) {
+  const siteUrl = getSiteUrl();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteUrl}/#organization`,
+        name: BRAND,
+        url: `${siteUrl}/`,
+        slogan: 'Naturally Intelligent',
+        logo: { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png`, width: 512, height: 512 },
+        description:
+          'Flora Technologies builds websites, online stores, learning platforms, custom software and AI chatbots for small businesses, startups, educators and researchers.',
+        email,
+        telephone: `+${phoneE164}`,
+        address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          telephone: `+${phoneE164}`,
+          email,
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        name: BRAND,
+        url: `${siteUrl}/`,
+        inLanguage: 'en-IN',
+        publisher: orgRef(),
+      },
+    ],
+  };
+}
+
+/** @param {{ name: string; path: string }[]} trail */
+export function breadcrumbJsonLd(trail) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
 }
 
 /**
@@ -111,18 +175,8 @@ export function blogPostingJsonLd(post, siteUrl) {
     description: truncateMetaDescription(post.metaDescription || post.excerpt, 200),
     datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
     dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
-    author: {
-      '@type': 'Organization',
-      name: 'Flora Technologies',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Flora Technologies',
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteUrl}/flora-logo.svg`,
-      },
-    },
+    author: orgRef(),
+    publisher: orgRef(),
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
     ...(img && {
@@ -142,7 +196,8 @@ export function serviceJsonLd(service, siteUrl) {
     '@type': 'Service',
     name: service.title,
     description: truncateMetaDescription(service.metaDescription || service.summary, 240),
-    provider: { '@type': 'Organization', name: 'Flora Technologies', url: siteUrl },
+    provider: orgRef(),
+    areaServed: { '@type': 'Country', name: 'India' },
     url,
     ...(service.imageUrl && { image: service.imageUrl }),
   };
@@ -160,7 +215,8 @@ export function portfolioCaseJsonLd(item, siteUrl) {
     name: item.title,
     description: truncateMetaDescription(item.metaDescription || item.summary, 240),
     url,
-    author: { '@type': 'Organization', name: 'Flora Technologies' },
-    ...(item.imageUrl && { image: item.imageUrl }),
+    creator: orgRef(),
+    ...(item.screenshot && { image: absoluteUrl(item.screenshot) }),
+    ...(item.liveUrl && { sameAs: item.liveUrl }),
   };
 }

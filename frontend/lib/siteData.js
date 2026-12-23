@@ -71,55 +71,226 @@ export const services = [
 
 export const industries = [
   {
-    title: 'MSMEs',
+    title: 'Small and medium businesses',
     slug: 'msmes',
-    description: 'Affordable, scalable digital solutions that help growing small and medium businesses compete online.',
-    detail:
-      'MSMEs in India and abroad need technology that is affordable, fast to deploy, and easy to maintain. We focus on conversion-ready websites, practical automation, and SEO that brings local and global customers to your door.',
+    metaTitle: 'Websites and software for MSMEs in India',
+    description:
+      'Websites, online stores and simple automation for MSMEs, at a price and pace that suits a growing business.',
+    detail: [
+      'Most of your customers will look you up before they call. We build websites that explain what you sell, load quickly on a phone and make it easy to call, message or visit.',
+      'When enquiries pick up, we can add what the business needs next: a product catalogue, online payments, a CRM to keep track of leads, or a WhatsApp chatbot that answers common questions.',
+    ],
+    needs: [
+      'A business website or product catalogue',
+      'An online store with payments',
+      'WhatsApp enquiries and automated replies',
+      'Local and national search visibility',
+    ],
+    services: ['static-dynamic-websites', 'ecommerce-development', 'digital-marketing-seo'],
+    work: ['icred-technologys', 'rbs-silver-jewellery', 'nutrifreaks-crm'],
   },
   {
     title: 'Startups',
     slug: 'startups',
-    description: 'Launch quickly with investor-ready branding, product MVPs, and growth-focused digital platforms.',
-    detail:
-      'From landing pages to SaaS MVPs and integrations, we help startups ship quickly without sacrificing quality—so you can validate, fundraise, and scale with a technical partner who understands pace and precision.',
+    metaTitle: 'MVP and SaaS development for startups',
+    description: 'Landing pages, MVPs and SaaS products for founders who need to test an idea and build on it.',
+    detail: [
+      'Early on, the goal is to learn from real users. We help you decide what the first version needs, build it, and leave a codebase your team can keep working on.',
+      'That can be a landing page to gauge interest, a working MVP with accounts and billing, or integrations that connect your product to the tools your customers already use.',
+    ],
+    needs: [
+      'A landing page to test demand',
+      'An MVP with user accounts and roles',
+      'Dashboards, billing and integrations',
+      'AI features inside your product',
+    ],
+    services: ['crm-lms-saas-platforms', 'ai-chatbot-solutions', 'static-dynamic-websites'],
+    work: ['examsdaily', 'theeng-student-portal'],
   },
   {
-    title: 'Researchers & Scientists',
+    title: 'Researchers and scientists',
     slug: 'researchers',
-    description: 'Academic portfolios and research websites designed to showcase publications, projects, and credibility.',
-    detail:
-      'PhD scholars and scientists need a credible online presence: publications, projects, collaborations, and contact paths that work internationally. We design academic portfolios that read clearly to committees, funders, and peers.',
+    metaTitle: 'Academic portfolio websites for researchers',
+    description:
+      'Portfolio websites for PhD scholars, scientists and academics that present publications, projects and contact details clearly.',
+    detail: [
+      'Committees, funders and collaborators search for your name. A site of your own lets you decide what they find: your research themes, your publications and how to reach you.',
+      'We structure the content with you, so that a specialist can go straight to the papers and a non-specialist can still understand why the work matters.',
+    ],
+    needs: [
+      'Publications and citations in one place',
+      'Research themes explained in plain language',
+      'Talks, grants, awards and collaborations',
+      'A site that appears when people search your name',
+    ],
+    services: ['phd-scientist-portfolio-websites', 'digital-marketing-seo'],
+    work: ['karthikeyan-ramanujam-portfolio'],
   },
   {
-    title: 'Blockchain Technologies',
+    title: 'Blockchain teams',
     slug: 'blockchain-technologies',
-    description: 'Secure, transparent, decentralized platforms for businesses building next-generation digital systems.',
-    detail:
-      'From smart contracts to tokenized workflows and tamper-proof records, we help organizations adopt blockchain responsibly with scalable architecture, strong UX, and measurable business outcomes.',
+    metaTitle: 'Blockchain development for business',
+    description: 'Smart contracts, asset tracking and tamper-evident records for organisations with a real need for them.',
+    detail: [
+      'Blockchain is useful when several parties need to trust the same record without one of them owning it. We start by checking that your case is one of those.',
+      'If it is, we design the contracts, the data model and the interface people will use, so that the result works for staff and customers as well as developers.',
+    ],
+    needs: [
+      'Smart contracts for agreements between parties',
+      'Supply chain and asset tracking',
+      'Tamper-evident records',
+      'Web3 integration for an existing product',
+    ],
+    services: ['blockchain-solutions', 'crm-lms-saas-platforms'],
+    work: [],
   },
 ];
 
+/** Shown when the API is unreachable, including during the Docker build. Keep to real client work. */
 export const portfolio = [
   {
-    title: 'Green Bento Foods',
-    slug: 'green-bento-foods',
-    client: 'Green Bento Foods',
+    title: 'I Cred Technologys',
+    slug: 'icred-technologys',
+    client: 'I Cred Technologys',
     industry: 'MSME',
-    summary: 'A full e-commerce launch for a premium food brand with inventory and order automation.',
-    challenges: 'Sales were mostly offline; manual orders limited scale and visibility.',
-    solution: 'E-commerce storefront with catalog, secure checkout, and order workflows aligned to their operations.',
-    result: '50% uplift in monthly online sales and streamlined order processing.',
+    summary:
+      'Business website and product catalogue for an Erode-based fittings supplier covering DTH dish mounts, TV wall brackets, and RO plant fittings.\n\nLive site: https://icredtechnologys.com',
+    challenges:
+      'The business needed a clear online presence to explain product categories, support local buyers across Tamil Nadu, and make contact paths (phone, email, WhatsApp) obvious.',
+    solution:
+      'Built a fast product-focused website with catalogue browsing, category messaging for DTH/TV/RO fittings, about and contact flows, and admin-managed product listings.',
+    results:
+      'Customers can discover fittings online, understand installation-friendly options, and reach the Avalpoondurai, Erode team directly. Live at https://icredtechnologys.com.',
+    tags: ['website', 'catalogue', 'msme'],
+    metaTitle: 'I Cred Technologys case study',
+    metaDescription:
+      'Case study: electronics home fittings website and product catalogue for I Cred Technologys in Erode, Tamil Nadu.',
   },
   {
-    title: 'Dr. Priya Sharma Research Portfolio',
-    slug: 'priya-sharma-portfolio',
-    client: 'Dr. Priya Sharma',
+    title: 'NutriFreaks',
+    slug: 'nutrifreaks-crm',
+    client: 'NutriFreaks',
+    industry: 'Health & Nutrition',
+    summary:
+      'Digital presence for customized meal plans delivered to the doorstep, with consultation booking and nutrition-focused content.\n\nLive site: https://nutrifreaks.com',
+    challenges:
+      'NutriFreaks needed a trustworthy wellness brand site that explains personalized meal plans, dietician follow-ups, and subscription flexibility while converting visitors into consultations.',
+    solution:
+      'Delivered a conversion-oriented website with meal-plan storytelling, free consultation CTAs, education content (facts & myths), and clear journeys for personalized nutrition onboarding.',
+    results:
+      'Prospects can explore plans, book consultations, and understand the NutriFreaks difference online. Live at https://nutrifreaks.com.',
+    tags: ['website', 'nutrition', 'crm'],
+    metaTitle: 'NutriFreaks case study',
+    metaDescription:
+      'Case study: personalized meal-plan and nutrition website for NutriFreaks.',
+  },
+  {
+    title: 'EngLeash Academy',
+    slug: 'engleash-academy-lms',
+    client: 'EngLeash Academy',
+    industry: 'Education',
+    summary:
+      'All-in-one English learning hub for Spoken English, IELTS, TOEFL, PTE, OET, and additional language training from Madurai.\n\nLive site: https://engleashacademy.com',
+    challenges:
+      'The academy needed a digital hub that presents courses, free learning resources, demos, and training services in one discoverable experience for students.',
+    solution:
+      'Built a learning-focused website covering course catalogue, institute story, student proof, free resources, and booking/login paths for EngLeash programs.',
+    results:
+      'Learners can explore communicative English and exam-prep offerings, watch demos, and start training online. Live at https://engleashacademy.com.',
+    tags: ['website', 'lms', 'education'],
+    metaTitle: 'EngLeash Academy case study',
+    metaDescription:
+      'Case study: English language learning website for EngLeash Academy covering IELTS, TOEFL, PTE, and spoken English.',
+  },
+  {
+    title: 'Dr. Karthikeyan Research Portfolio',
+    slug: 'karthikeyan-ramanujam-portfolio',
+    client: 'Dr. Karthikeyan Ramanujam',
     industry: 'Research',
-    summary: 'A modern academic portfolio highlighting publications, conferences, and collaborations.',
-    challenges: 'Research impact was hard to discover online; no single professional hub for collaborators.',
-    solution: 'Structured portfolio with publications, talks, and clear contact paths for academic outreach.',
-    result: 'Increased research inquiries and speaking invitations.',
+    summary:
+      'Academic research portfolio advancing circadian biology, sleep science, and mental health—with publications and research themes presented clearly.\n\nLive site: https://karthikeyanramanujam.net',
+    challenges:
+      'Research impact and publications needed a professional, globally accessible hub that explains circadian rhythm and sleep-science focus areas.',
+    solution:
+      'Designed a scholarly portfolio site with research themes, publications navigation, and messaging around biological rhythms, sleep, metabolism, and neurological disorders.',
+    results:
+      'Collaborators and readers can explore Dr. Karthikeyan’s research focus and publications from one authoritative site. Live at https://karthikeyanramanujam.net.',
+    tags: ['portfolio', 'research', 'academia'],
+    metaTitle: 'Dr. Karthikeyan Portfolio case study',
+    metaDescription:
+      'Case study: circadian rhythm and sleep research portfolio website for Dr. Karthikeyan Ramanujam.',
+  },
+  {
+    title: 'ExamsDaily',
+    slug: 'examsdaily',
+    client: 'MATHY EXAMSDAILY PRIVATE LIMITED',
+    industry: 'EdTech',
+    summary:
+      'Large-scale exam preparation platform with courses, test packs, mock tests, quizzes, and multilingual learning for competitive exams.\n\nLive site: https://examsdaily.in',
+    challenges:
+      'ExamsDaily needed a student-facing product experience that packages courses, test series, live learning, and practice workflows for high-volume competitive exam preparation.',
+    solution:
+      'Supported a complete exam-prep destination covering courses, test packs, mock tests, quizzes, score analysis, and multilingual study journeys for aspirants.',
+    results:
+      'Students can learn, practice, and improve through structured digital preparation flows. Live at https://examsdaily.in.',
+    tags: ['lms', 'edtech', 'saas'],
+    metaTitle: 'ExamsDaily case study',
+    metaDescription:
+      'Case study: competitive exam preparation platform for ExamsDaily with courses, mocks, and test series.',
+  },
+  {
+    title: 'RBS Silver Jewellery',
+    slug: 'rbs-silver-jewellery',
+    client: 'RBS Silver Jewellery',
+    industry: 'MSME',
+    summary:
+      'Digital storefront for a Ramanathapuram silver and spiritual jewellery brand covering collections, products, and savings plans.\n\nLive site: https://rbssilver.in',
+    challenges:
+      'The jeweller needed an elegant online catalogue that builds trust around purity, showcases silver and GP collections, and supports local customer discovery.',
+    solution:
+      'Built a brand website with featured pieces, collections, product browsing, about story, and clear positioning for silver ornaments, spiritual malas, and gold-plated silver jewellery.',
+    results:
+      'Customers can explore collections and understand the brand’s five-year local trust story online. Live at https://rbssilver.in.',
+    tags: ['ecommerce', 'jewellery', 'msme'],
+    metaTitle: 'RBS Silver Jewellery case study',
+    metaDescription:
+      'Case study: silver jewellery website and collections experience for RBS Silver Jewellery, Ramanathapuram.',
+  },
+  {
+    title: 'TheEng Student Portal',
+    slug: 'theeng-student-portal',
+    client: 'TheEng',
+    industry: 'Education',
+    summary:
+      'Learning platform for students and teachers with courses, tests, quizzes, and educator tracks such as TET/TRB.\n\nLive site: https://theeng.in',
+    challenges:
+      'TheEng needed a structured student portal where learners practice by class/subject while teachers follow TET/TRB-focused learning tracks.',
+    solution:
+      'Delivered a courses–tests–quizzes portal with student workspaces, teacher tracks, login, and measurable practice flows for school and educator preparation.',
+    results:
+      'Students and teachers can enrol, practise, and track learning in one portal. Live at https://theeng.in.',
+    tags: ['lms', 'education', 'saas'],
+    metaTitle: 'TheEng Student Portal case study',
+    metaDescription:
+      'Case study: student and TET/TRB learning portal for TheEng with courses, tests, and quizzes.',
+  },
+  {
+    title: 'NGPM & SMPM Trust',
+    slug: 'ngpm-smpm-trust',
+    client: 'NGPM & SMPM',
+    industry: 'Nonprofit',
+    summary:
+      'Mission website for Nehemiah New Generation Partakers Movement Trust (NGPM) and Salvation Mission Partaker Movement (SMPM), covering outreach, education, and community transformation.\n\nLive site: https://www.ngpmandsmpm.org',
+    challenges:
+      'The trust needed a bilingual, credible digital home to share mission impact, sermons/magazines/events, leadership, and donation pathways across India and neighbouring countries.',
+    solution:
+      'Built an information-rich nonprofit site with mission stats, vision 2030, about/ethos, neighbour-country vision, content sections, and clear contact/donation guidance.',
+    results:
+      'Supporters can learn the mission story, explore updates, and engage through prayer, giving, and partnership. Live at https://www.ngpmandsmpm.org.',
+    tags: ['website', 'nonprofit', 'mission'],
+    metaTitle: 'NGPM & SMPM Trust case study',
+    metaDescription:
+      'Case study: mission and nonprofit website for NGPM and SMPM covering outreach, education, and community care.',
   },
 ];
 
@@ -140,28 +311,25 @@ export const blogPosts = [
 
 export const pricingPackages = [
   {
-    name: 'Starter Package',
+    name: 'Starter',
     price: '₹45,000',
-    items: ['Basic website', 'Hosting guidance', 'Core pages', 'Contact integration']
+    fit: 'For a business that needs a professional website.',
+    items: ['Business website', 'Core pages', 'Contact form integration', 'Hosting guidance'],
   },
   {
-    name: 'Growth Package',
+    name: 'Growth',
     price: '₹95,000',
-    items: ['Website + SEO', 'CRM integration', 'Marketing setup', 'Analytics']
+    fit: 'For a business that wants its website to bring in enquiries.',
+    items: ['Website with SEO', 'CRM integration', 'Marketing setup', 'Analytics'],
   },
   {
-    name: 'Advanced Package',
+    name: 'Advanced',
     price: '₹1,90,000',
-    items: ['Full automation', 'AI chatbot', 'SaaS module', 'Conversion optimization']
-  }
+    fit: 'For a business ready to automate its day-to-day work.',
+    items: ['Workflow automation', 'AI chatbot', 'SaaS module', 'Conversion optimisation'],
+  },
 ];
 
 export function getIndustryBySlug(slug) {
   return industries.find((i) => i.slug === slug) || null;
 }
-
-export const trustSignals = [
-  { title: 'Trusted by MSMEs', detail: 'Fast digital solutions for growing Indian businesses.' },
-  { title: 'Research portfolio experts', detail: 'Professional sites for PhD scholars and scientists.' },
-  { title: 'AI & automation focus', detail: 'Intelligent workflows and chatbots that improve efficiency.' }
-];

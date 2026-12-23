@@ -1,9 +1,14 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import MediaFrame from '../../../components/MediaFrame';
-import { getServiceBySlug, getServices, REVALIDATE_SECONDS } from '../../../lib/api';
-import { getServiceImage } from '../../../lib/imageMap';
+import CtaBand from '../../../components/CtaBand';
+import FaqList from '../../../components/FaqList';
+import JsonLd from '../../../components/JsonLd';
+import PageHeader from '../../../components/PageHeader';
+import WorkIndex from '../../../components/WorkIndex';
+import { getPortfolioList, getServiceBySlug, getServices, REVALIDATE_SECONDS } from '../../../lib/api';
+import { presentCase } from '../../../lib/portfolio';
 import { buildDetailMetadata, getSiteUrl, serviceJsonLd } from '../../../lib/seo';
+import { getServiceContent, orderServices, serviceLabel } from '../../../lib/serviceContent';
 
 export const revalidate = REVALIDATE_SECONDS;
 
@@ -14,65 +19,115 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const service = await getServiceBySlug(params.slug);
-  if (!service) {
-    return { title: 'Service | Flora Technologies' };
-  }
+  if (!service) return { title: 'Service not found | Flora Technologies', robots: { index: false } };
+  const content = getServiceContent(service.slug);
+  // Titles written in the admin panel win over the ones in code.
   return buildDetailMetadata({
     path: `/services/${service.slug}`,
     title: service.title,
-    metaTitle: service.metaTitle || undefined,
+    metaTitle: service.metaTitle || content?.metaTitle,
     description: service.summary,
-    metaDescription: service.metaDescription || undefined,
-    imageUrl: service.imageUrl || undefined,
-    imageAlt: service.imageAlt,
+    metaDescription: service.metaDescription || content?.metaDescription,
     noIndex: service.noIndex,
   });
 }
 
 export default async function ServiceDetail({ params }) {
-  const service = await getServiceBySlug(params.slug);
+  const [service, services, portfolio] = await Promise.all([
+    getServiceBySlug(params.slug),
+    getServices(),
+    getPortfolioList(),
+  ]);
   if (!service) return notFound();
 
-  const fallback = getServiceImage(service.slug);
-  const img = {
-    src: service.imageUrl || fallback.src,
-    alt: service.imageAlt || fallback.alt,
-  };
-
-  const jsonLd = serviceJsonLd(service, getSiteUrl());
+  const content = getServiceContent(service.slug);
+  const work = portfolio.filter((p) => content?.work.includes(p.slug)).map(presentCase);
+  const others = orderServices(services).filter((s) => s.slug !== service.slug);
 
   return (
-    <section className="page-shell">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    <>
+      <JsonLd data={serviceJsonLd(service, getSiteUrl())} />
+      <PageHeader
+        trail={[
+          { name: 'Services', path: '/services' },
+          { name: serviceLabel(service), path: `/services/${service.slug}` },
+        ]}
+        title={service.title}
+        lead={service.summary}
       />
-      <div className="section-heading">
-        <p className="eyebrow">Service</p>
-        <h1>{service.title}</h1>
-        <p>{service.details}</p>
-      </div>
-      <div className="glass-card detail-card" style={{ padding: 0, overflow: 'hidden' }}>
-        <MediaFrame src={img.src} alt={img.alt} variant="wide" sizes="(max-width: 900px) 100vw, 780px" />
-        <div style={{ padding: '0 2rem 2rem' }}>
-          <h2>Why it works</h2>
-          <p>{service.summary}</p>
-          <h3>Key benefits</h3>
-          <ul>
-            {service.features.map((feature) => (
-              <li key={feature}>{feature}</li>
+
+      <section className="section">
+        <div className="wrap split split-main">
+          <div className="prose">
+            <h2>What we build</h2>
+            <p>{service.details}</p>
+            {content?.body.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            <Link href="/contact" className="button button-primary">
+              Discuss your project
+            </Link>
+          </div>
+          <aside className="facts">
+            {service.features.length > 0 && (
+              <>
+                <h2>What is included</h2>
+                <ul>
+                  {service.features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {content && (
+              <>
+                <h2>A good fit for</h2>
+                <ul>
+                  {content.suits.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </aside>
+        </div>
+      </section>
+
+      {work.length > 0 && (
+        <section className="section section-tint">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Related work</h2>
+            </div>
+            <WorkIndex items={work} />
+          </div>
+        </section>
+      )}
+
+      {content && (
+        <section className="section">
+          <div className="wrap split">
+            <div className="section-head">
+              <h2>Common questions</h2>
+            </div>
+            <FaqList items={content.faqs} />
+          </div>
+        </section>
+      )}
+
+      <section className="section section-ruled">
+        <div className="wrap split">
+          <h2>Other services</h2>
+          <ul className="link-list">
+            {others.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`}>{serviceLabel(s)}</Link>
+              </li>
             ))}
           </ul>
         </div>
-      </div>
-      <div className="cta-actions">
-        <Link href="/contact" className="button button-primary">
-          Start Your Project
-        </Link>
-        <Link href="/contact" className="button button-secondary">
-          Get Free Consultation
-        </Link>
-      </div>
-    </section>
+      </section>
+      <CtaBand />
+    </>
   );
 }

@@ -132,3 +132,9 @@ docker compose -f docker-compose.prod.yml up --build -d
 - `content.md` holds the marketing copy for the site.
 - The backend is secured with JWT for admin routes.
 - All apps are ready for production build and can be extended with real CMS / file uploads.
+
+## Website content that lives in code
+
+- `frontend/lib/serviceContent.js`: longer service page copy, search titles and FAQs. Text edited in the admin panel takes priority for titles, summaries and search titles.
+- `frontend/lib/siteData.js`: industries, pricing, and the fallback content used when the API is unreachable. The Docker build always uses the fallback, so keep it to real client work.
+- `frontend/public/images/work/`: client site screenshots. Add `<portfolio-slug>.webp` (1350x648) and list the slug in `frontend/lib/portfolio.js`.

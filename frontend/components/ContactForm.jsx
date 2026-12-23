@@ -51,11 +51,11 @@ export default function ContactForm() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         const errText =
-          data.errors?.map((e) => e.msg).join(' ') || data.message || 'Something went wrong.';
+          data.errors?.map((e) => e.msg).join(' ') || data.message || 'Your message was not sent. Please check the form and try again.';
         throw new Error(errText);
       }
       setStatus('success');
-      setMessage('Thank you—we received your message and will get back to you shortly.');
+      setMessage('Thank you. We have your message and will get back to you.');
       form.reset();
     } catch (err) {
       setStatus('error');
@@ -64,29 +64,32 @@ export default function ContactForm() {
         (typeof err?.message === 'string' && err.message.toLowerCase().includes('fetch'));
       setMessage(
         isNetwork
-          ? 'Could not reach the server. Check your connection and that the site is configured with the correct API URL (rebuild frontend with NEXT_PUBLIC_API_URL). Or use WhatsApp or email.'
-          : err.message || 'Could not send. Please try WhatsApp or email.'
+          ? 'Your message was not sent because we could not connect. Check your internet connection and try again, or message us on WhatsApp.'
+          : err.message || 'Your message was not sent. Please try again, or message us on WhatsApp.'
       );
     }
   }
 
   return (
-    <form className="glass-card contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" onSubmit={handleSubmit}>
       <label>
         Name
-        <input type="text" name="name" placeholder="Your name" required autoComplete="name" />
+        <input type="text" name="name" required autoComplete="name" />
       </label>
       <label>
         Email
-        <input type="email" name="email" placeholder="Your email" required autoComplete="email" />
+        <input type="email" name="email" required autoComplete="email" />
       </label>
       <label>
-        Phone
-        <input type="tel" name="phone" placeholder="Your phone or WhatsApp" required autoComplete="tel" />
+        Phone or WhatsApp number
+        <input type="tel" name="phone" required autoComplete="tel" />
       </label>
       <label>
-        Service required
-        <select name="service" required defaultValue={SERVICE_OPTIONS[0].value}>
+        What do you need?
+        <select name="service" required defaultValue="">
+          <option value="" disabled>
+            Choose a service
+          </option>
           {SERVICE_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
@@ -95,16 +98,18 @@ export default function ContactForm() {
         </select>
       </label>
       <label>
-        Message
-        <textarea name="message" placeholder="Tell us about your project" />
+        About your project (optional)
+        <textarea name="message" rows={6} />
       </label>
-      {message && (
-        <p className={status === 'error' ? 'form-message form-message-error' : 'form-message form-message-success'}>
-          {message}
-        </p>
-      )}
+      <div role="status">
+        {message && (
+          <p className={status === 'error' ? 'form-message form-message-error' : 'form-message form-message-success'}>
+            {message}
+          </p>
+        )}
+      </div>
       <button type="submit" className="button button-primary" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : 'Send inquiry'}
+        {status === 'sending' ? 'Sending…' : 'Send enquiry'}
       </button>
     </form>
   );

@@ -1,6 +1,5 @@
-import Link from 'next/link';
 import ContactForm from '../../components/ContactForm';
-import MediaFrame from '../../components/MediaFrame';
+import PageHeader from '../../components/PageHeader';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -8,80 +7,54 @@ import {
   contactTelHref,
   contactWhatsAppHref,
 } from '../../lib/contactInfo';
-import { pageImages } from '../../lib/imageMap';
-import { absoluteUrl, truncateMetaDescription } from '../../lib/seo';
+import { buildDetailMetadata } from '../../lib/seo';
 
-const desc = 'Book a free consultation, send a project inquiry, or reach Flora Technologies via WhatsApp.';
-
-export const metadata = {
-  title: 'Contact | Flora Technologies',
-  description: truncateMetaDescription(desc, 165),
-  alternates: { canonical: '/contact' },
-  openGraph: {
-    title: 'Contact | Flora Technologies',
-    description: truncateMetaDescription(desc, 160),
-    url: absoluteUrl('/contact'),
-    type: 'website',
-    images: [{ url: pageImages.contact.src, alt: pageImages.contact.alt }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Contact Flora Technologies',
-    description: truncateMetaDescription(desc, 160),
-    images: [pageImages.contact.src],
-  },
-};
+export const metadata = buildDetailMetadata({
+  path: '/contact',
+  title: 'Contact Us for a Free Consultation',
+  description: `Book a free consultation with Flora Technologies. Send an enquiry, message us on WhatsApp or call ${CONTACT_PHONE_DISPLAY}.`,
+});
 
 export default function ContactPage() {
   return (
-    <section className="page-shell">
-      <div className="contact-visual">
-        <MediaFrame
-          src={pageImages.contact.src}
-          alt={pageImages.contact.alt}
-          variant="wide"
-          priority
-          sizes="100vw"
-        />
-      </div>
-      <div className="section-heading">
-        <p className="eyebrow">Contact</p>
-        <h1>Talk with Flora Technologies</h1>
-        <p>Fill out the form or connect instantly via WhatsApp to book your free consultation.</p>
-      </div>
-      <div className="contact-grid">
-        <ContactForm />
-        <div className="glass-card contact-info card-media-top">
-          <MediaFrame
-            src={pageImages.cta.src}
-            alt="Collaborative planning session for your digital roadmap"
-            variant="tall"
-            sizes="(max-width: 900px) 100vw, 420px"
-          />
-          <h2>Instant support</h2>
-          <p>Connect with Flora Technologies on WhatsApp for a quick digital consultation.</p>
-          <Link
-            href={contactWhatsAppHref}
-            className="button button-secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Chat on WhatsApp
-          </Link>
-          <div className="info-group">
-            <strong>Email</strong>
-            <p>
-              <Link href={contactMailto}>{CONTACT_EMAIL}</Link>
-            </p>
-          </div>
-          <div className="info-group">
-            <strong>Phone</strong>
-            <p>
-              <Link href={contactTelHref}>{CONTACT_PHONE_DISPLAY}</Link>
-            </p>
-          </div>
+    <>
+      <PageHeader
+        trail={[{ name: 'Contact', path: '/contact' }]}
+        title="Contact us"
+        lead="Tell us a little about your project and we will get back to you. The first consultation is free."
+      />
+      <section className="section">
+        <div className="wrap split split-main">
+          <ContactForm />
+          <aside className="facts">
+            <h2>Prefer to talk?</h2>
+            <dl>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>
+                  <a href={contactWhatsAppHref} target="_blank" rel="noopener">
+                    Start a chat
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  <a href={contactTelHref}>{CONTACT_PHONE_DISPLAY}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={contactMailto} className="break">
+                    {CONTACT_EMAIL}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

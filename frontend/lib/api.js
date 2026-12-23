@@ -3,6 +3,7 @@ import {
   portfolio as fallbackPortfolio,
   blogPosts as fallbackBlogPosts,
 } from './siteData';
+import { refineService } from './serviceContent';
 
 export const REVALIDATE_SECONDS = 60;
 
@@ -45,7 +46,7 @@ async function fetchFromApi(path) {
 
 export function mapService(s) {
   if (!s) return null;
-  return {
+  return refineService({
     title: s.title,
     slug: s.slug,
     summary: s.summary,
@@ -58,7 +59,7 @@ export function mapService(s) {
     noIndex: Boolean(s.noIndex),
     updatedAt: s.updatedAt,
     createdAt: s.createdAt,
-  };
+  });
 }
 
 export function mapPortfolioItem(item) {
@@ -107,7 +108,7 @@ export async function getServices() {
   if (Array.isArray(data) && data.length > 0) {
     return data.map(mapService);
   }
-  return fallbackServices.map((s) => ({ ...s }));
+  return fallbackServices.map(mapService);
 }
 
 export async function getServiceBySlug(slug) {

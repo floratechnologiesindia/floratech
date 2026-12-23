@@ -1,67 +1,91 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import MediaFrame from '../../../components/MediaFrame';
+import CtaBand from '../../../components/CtaBand';
+import PageHeader from '../../../components/PageHeader';
+import ServiceList from '../../../components/ServiceList';
+import WorkIndex from '../../../components/WorkIndex';
+import { getPortfolioList, getServices, REVALIDATE_SECONDS } from '../../../lib/api';
+import { presentCase } from '../../../lib/portfolio';
 import { getIndustryBySlug, industries } from '../../../lib/siteData';
-import { getIndustryImage } from '../../../lib/imageMap';
-import { absoluteUrl, buildDetailMetadata } from '../../../lib/seo';
+import { buildDetailMetadata } from '../../../lib/seo';
+
+export const revalidate = REVALIDATE_SECONDS;
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
 }
 
-export async function generateMetadata({ params }) {
+export function generateMetadata({ params }) {
   const item = getIndustryBySlug(params.slug);
-  if (!item) {
-    return { title: 'Industry | Flora Technologies' };
-  }
-  const img = getIndustryImage(item.slug);
+  if (!item) return { title: 'Page not found | Flora Technologies', robots: { index: false } };
   return buildDetailMetadata({
     path: `/industries/${item.slug}`,
     title: item.title,
+    metaTitle: item.metaTitle,
     description: item.description,
-    imageUrl: absoluteUrl(img.src),
-    imageAlt: img.alt,
   });
 }
 
-export default function IndustryDetail({ params }) {
+export default async function IndustryDetail({ params }) {
   const item = getIndustryBySlug(params.slug);
   if (!item) return notFound();
 
-  const img = getIndustryImage(item.slug);
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: item.title,
-    description: item.description,
-    url: absoluteUrl(`/industries/${item.slug}`),
-    isPartOf: { '@type': 'WebSite', name: 'Flora Technologies' },
-  };
+  const [allServices, portfolio] = await Promise.all([getServices(), getPortfolioList()]);
+  const services = allServices.filter((s) => item.services.includes(s.slug));
+  const work = portfolio.filter((p) => item.work.includes(p.slug)).map(presentCase);
 
   return (
-    <section className="page-shell">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    <>
+      <PageHeader
+        trail={[
+          { name: 'Who we help', path: '/industries' },
+          { name: item.title, path: `/industries/${item.slug}` },
+        ]}
+        title={item.title}
+        lead={item.description}
       />
-      <div className="section-heading">
-        <p className="eyebrow">Industry</p>
-        <h1>{item.title}</h1>
-        <p>{item.description}</p>
-      </div>
-      <div className="glass-card detail-card" style={{ padding: 0, overflow: 'hidden' }}>
-        <MediaFrame src={img.src} alt={img.alt} variant="wide" sizes="(max-width: 900px) 100vw, 780px" />
-        <p style={{ lineHeight: 1.75, color: 'var(--muted)', padding: '0 2rem 2rem' }}>{item.detail}</p>
-      </div>
-      <div className="cta-actions">
-        <Link href="/contact" className="button button-primary">
-          Get Free Consultation
-        </Link>
-        <Link href="/services" className="button button-secondary">
-          Explore services
-        </Link>
-      </div>
-    </section>
+      <section className="section">
+        <div className="wrap split split-main">
+          <div className="prose">
+            <h2>How we help</h2>
+            {item.detail.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            <Link href="/contact" className="button button-primary">
+              Book a free consultation
+            </Link>
+          </div>
+          <aside className="facts">
+            <h2>What clients usually ask for</h2>
+            <ul>
+              {item.needs.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </section>
+      {work.length > 0 && (
+        <section className="section section-tint">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Related work</h2>
+            </div>
+            <WorkIndex items={work} />
+          </div>
+        </section>
+      )}
+      {services.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Services to start with</h2>
+            </div>
+            <ServiceList services={services} />
+          </div>
+        </section>
+      )}
+      <CtaBand />
+    </>
   );
 }

@@ -1,8 +1,11 @@
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import Link from 'next/link';
-import MediaFrame from '../../../components/MediaFrame';
+import CtaBand from '../../../components/CtaBand';
+import JsonLd from '../../../components/JsonLd';
+import PageHeader from '../../../components/PageHeader';
 import { getPortfolioBySlug, getPortfolioList, REVALIDATE_SECONDS } from '../../../lib/api';
-import { getPortfolioImage } from '../../../lib/imageMap';
+import { presentCase, sectorLabel } from '../../../lib/portfolio';
 import { buildDetailMetadata, getSiteUrl, portfolioCaseJsonLd } from '../../../lib/seo';
 
 export const revalidate = REVALIDATE_SECONDS;
@@ -13,77 +16,124 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const item = await getPortfolioBySlug(params.slug);
-  if (!item) {
-    return { title: 'Case Study | Flora Technologies' };
-  }
+  const found = await getPortfolioBySlug(params.slug);
+  if (!found) return { title: 'Case study not found | Flora Technologies', robots: { index: false } };
+  const item = presentCase(found);
   return buildDetailMetadata({
     path: `/portfolio/${item.slug}`,
-    title: item.title,
+    title: `${item.title} case study`,
     metaTitle: item.metaTitle || undefined,
     description: item.summary,
+    imageUrl: item.screenshot || undefined,
+    imageAlt: `Home page of the ${item.title} website`,
     metaDescription: item.metaDescription || undefined,
-    imageUrl: item.imageUrl || undefined,
-    imageAlt: item.imageAlt,
     noIndex: item.noIndex,
   });
 }
 
 export default async function PortfolioDetail({ params }) {
-  const item = await getPortfolioBySlug(params.slug);
-  if (!item) return notFound();
+  const [found, list] = await Promise.all([getPortfolioBySlug(params.slug), getPortfolioList()]);
+  if (!found) return notFound();
 
-  const fallback = getPortfolioImage(item.slug);
-  const img = {
-    src: item.imageUrl || fallback.src,
-    alt: item.imageAlt || fallback.alt,
-  };
-
-  const jsonLd = portfolioCaseJsonLd(item, getSiteUrl());
+  const item = presentCase(found);
+  const index = list.findIndex((p) => p.slug === item.slug);
+  const next = list.length > 1 ? list[(index + 1) % list.length] : null;
 
   return (
-    <section className="page-shell">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <div className="section-heading">
-        <p className="eyebrow">Case Study</p>
-        <h1>{item.title}</h1>
-        <p>{item.summary}</p>
-      </div>
-      <div className="glass-card detail-card" style={{ padding: 0, overflow: 'hidden' }}>
-        <MediaFrame src={img.src} alt={img.alt} variant="wide" sizes="(max-width: 900px) 100vw, 780px" />
-        <div style={{ padding: '0 2rem 2rem' }}>
-          {item.client && (
-            <>
-              <h2>Client</h2>
-              <p>{item.client}</p>
-            </>
-          )}
-          <h2>Industry</h2>
-          <p>{item.industry}</p>
-          {item.challenges && (
-            <>
-              <h2>Challenge</h2>
-              <p>{item.challenges}</p>
-            </>
-          )}
-          {item.solution && (
-            <>
-              <h2>Solution</h2>
-              <p>{item.solution}</p>
-            </>
-          )}
-          <h2>Outcome</h2>
-          <p>{item.result}</p>
+    <>
+      <JsonLd data={portfolioCaseJsonLd(item, getSiteUrl())} />
+      <PageHeader
+        trail={[
+          { name: 'Work', path: '/portfolio' },
+          { name: item.title, path: `/portfolio/${item.slug}` },
+        ]}
+        title={item.title}
+        lead={item.summary}
+      >
+        {item.liveUrl && (
+          <a href={item.liveUrl} className="button button-primary" target="_blank" rel="noopener">
+            Visit {item.liveHost}
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        )}
+      </PageHeader>
+
+      <section className="section">
+        {item.screenshot && (
+          <div className="wrap">
+            <div className="work-shot case-shot">
+              <Image
+                src={item.screenshot}
+                alt={`Home page of the ${item.title} website`}
+                width={1350}
+                height={648}
+                priority
+                sizes="(max-width: 1280px) 100vw, 1184px"
+              />
+            </div>
+          </div>
+        )}
+        <div className="wrap split split-main">
+          <div className="prose">
+            {item.challenges && (
+              <>
+                <h2>The challenge</h2>
+                <p>{item.challenges}</p>
+              </>
+            )}
+            {item.solution && (
+              <>
+                <h2>What we built</h2>
+                <p>{item.solution}</p>
+              </>
+            )}
+            {item.result && (
+              <>
+                <h2>The outcome</h2>
+                <p>{item.result}</p>
+              </>
+            )}
+          </div>
+          <aside className="facts">
+            <dl>
+              {item.client && (
+                <div>
+                  <dt>Client</dt>
+                  <dd>{item.client}</dd>
+                </div>
+              )}
+              {item.industry && (
+                <div>
+                  <dt>Sector</dt>
+                  <dd>{sectorLabel(item.industry)}</dd>
+                </div>
+              )}
+              {item.liveUrl && (
+                <div>
+                  <dt>Website</dt>
+                  <dd>
+                    <a href={item.liveUrl} target="_blank" rel="noopener">
+                      {item.liveHost}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </aside>
         </div>
-      </div>
-      <div className="cta-actions">
-        <Link href="/contact" className="button button-primary">
-          Discuss your project
-        </Link>
-      </div>
-    </section>
+      </section>
+
+      {next && (
+        <section className="section section-ruled next-case">
+          <div className="wrap">
+            <p>Next project</p>
+            <h2>
+              <Link href={`/portfolio/${next.slug}`}>{next.title}</Link>
+            </h2>
+          </div>
+        </section>
+      )}
+      <CtaBand />
+    </>
   );
 }

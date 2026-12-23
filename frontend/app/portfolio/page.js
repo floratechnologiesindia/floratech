@@ -1,61 +1,36 @@
-import Link from 'next/link';
-import MediaFrame from '../../components/MediaFrame';
-import { getPortfolioList } from '../../lib/api';
-import { getPortfolioImage, listPageBanners } from '../../lib/imageMap';
-import { absoluteUrl, truncateMetaDescription } from '../../lib/seo';
-import { REVALIDATE_SECONDS } from '../../lib/api';
+import CtaBand from '../../components/CtaBand';
+import PageHeader from '../../components/PageHeader';
+import WorkGallery from '../../components/WorkGallery';
+import WorkIndex from '../../components/WorkIndex';
+import { getPortfolioList, REVALIDATE_SECONDS } from '../../lib/api';
+import { arrangeCases } from '../../lib/portfolio';
+import { buildDetailMetadata } from '../../lib/seo';
 
 export const revalidate = REVALIDATE_SECONDS;
 
-const desc = 'Case studies for MSMEs, SaaS, e-commerce, and academic research portfolios.';
-
-export const metadata = {
-  title: 'Portfolio & Case Studies | Flora Technologies',
-  description: truncateMetaDescription(desc, 165),
-  alternates: { canonical: '/portfolio' },
-  openGraph: {
-    title: 'Portfolio & Case Studies | Flora Technologies',
-    description: truncateMetaDescription(desc, 160),
-    url: absoluteUrl('/portfolio'),
-    type: 'website',
-    images: [{ url: listPageBanners.portfolio.src, alt: listPageBanners.portfolio.alt }],
-  },
-};
+export const metadata = buildDetailMetadata({
+  path: '/portfolio',
+  title: 'Our Work: Websites and Learning Platforms',
+  description:
+    'Client projects by Flora Technologies: business websites, an online jewellery catalogue, exam and language learning platforms, and a research portfolio.',
+});
 
 export default async function PortfolioPage() {
-  const portfolio = await getPortfolioList();
-  const banner = listPageBanners.portfolio;
-
+  const { shown, rest } = arrangeCases(await getPortfolioList());
   return (
-    <section className="page-shell">
-      <div className="page-banner glass-card">
-        <MediaFrame src={banner.src} alt={banner.alt} variant="wide" priority sizes="100vw" />
-      </div>
-      <div className="section-heading">
-        <p className="eyebrow">Portfolio</p>
-        <h1>Case studies that demonstrate value</h1>
-        <p>Explore examples of our work for MSMEs, SaaS platforms, and academic portfolios.</p>
-      </div>
-      <div className="grid case-grid">
-        {portfolio.map((item) => {
-          const fallback = getPortfolioImage(item.slug);
-          const img = {
-            src: item.imageUrl || fallback.src,
-            alt: item.imageAlt || fallback.alt,
-          };
-          return (
-            <article key={item.slug} className="case-card glass-card card-media-top">
-              <MediaFrame src={img.src} alt={img.alt} variant="tall" sizes="(max-width: 900px) 100vw, 520px" />
-              <h2>{item.title}</h2>
-              <p>{item.summary}</p>
-              <strong>{item.result}</strong>
-              <Link href={`/portfolio/${item.slug}`} className="link-text">
-                View case study
-              </Link>
-            </article>
-          );
-        })}
-      </div>
-    </section>
+    <>
+      <PageHeader
+        trail={[{ name: 'Work', path: '/portfolio' }]}
+        title="Our work"
+        lead="Websites and platforms we have built for businesses, academies, a scientist and a charitable trust."
+      />
+      <section className="section">
+        <div className="wrap">
+          <WorkGallery items={shown} headingLevel="h2" />
+          {rest.length > 0 && <WorkIndex items={rest} headingLevel="h2" />}
+        </div>
+      </section>
+      <CtaBand title="Have a project like one of these?" />
+    </>
   );
 }

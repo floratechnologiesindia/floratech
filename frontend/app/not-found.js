@@ -1,20 +1,25 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Page not found',
+  title: 'Page not found | Flora Technologies',
   robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
   return (
-    <section className="page-shell" style={{ textAlign: 'center', paddingTop: '3rem' }}>
-      <h1>404 — Page not found</h1>
-      <p style={{ color: 'var(--muted)', marginBottom: '1.5rem' }}>
-        The page you requested does not exist or has been moved.
-      </p>
-      <Link href="/" className="button button-primary">
-        Back to home
-      </Link>
+    <section className="section not-found">
+      <div className="wrap">
+        <h1>We could not find that page</h1>
+        <p className="lead">It may have moved, or the address may be mistyped.</p>
+        <div className="actions">
+          <Link href="/" className="button button-primary">
+            Go to the home page
+          </Link>
+          <Link href="/services" className="button button-outline">
+            See our services
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

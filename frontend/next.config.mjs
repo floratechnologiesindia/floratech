@@ -1,5 +1,16 @@
 const nextConfig = {
   reactStrictMode: true,
+  // One address for search engines: the bare domain and www both served the site.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'floratechnologies.in' }],
+        destination: 'https://www.floratechnologies.in/:path*',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },

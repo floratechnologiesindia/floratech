@@ -1,62 +1,66 @@
 import './globals.css';
+import localFont from 'next/font/local';
 import Link from 'next/link';
 import Image from 'next/image';
-import StickyCta from '../components/StickyCta';
-import PageTransition from '../components/PageTransition';
-import AutoReveal from '../components/AutoReveal';
-import ParallaxDecor from '../components/ParallaxDecor';
-import MobileNav from '../components/MobileNav';
-import { CONTACT_EMAIL, CONTACT_PHONE_E164 } from '../lib/contactInfo';
-import { absoluteUrl, getSiteUrl, truncateMetaDescription } from '../lib/seo';
-import { heroImage } from '../lib/imageMap';
+import JsonLd from '../components/JsonLd';
+import SiteNav from '../components/SiteNav';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_E164,
+  contactMailto,
+  contactTelHref,
+  contactWhatsAppHref,
+} from '../lib/contactInfo';
+import { getServices } from '../lib/api';
+import { orderServices, serviceLabel } from '../lib/serviceContent';
+import { industries } from '../lib/siteData';
+import { DEFAULT_OG_IMAGE, getSiteUrl, siteJsonLd } from '../lib/seo';
+
+const display = localFont({
+  src: './fonts/marcellus-latin-400-normal.woff2',
+  weight: '400',
+  variable: '--font-display',
+  display: 'swap',
+  fallback: ['Georgia', 'serif'],
+});
+
+const body = localFont({
+  src: './fonts/figtree-latin-wght-normal.woff2',
+  weight: '300 900',
+  variable: '--font-body',
+  display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
+});
+
+// Only needed for the rupee sign, so it is not preloaded.
+const bodyExt = localFont({
+  src: './fonts/figtree-latin-ext-wght-normal.woff2',
+  weight: '300 900',
+  variable: '--font-body-ext',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+20A0-20C0' }],
+});
 
 const siteUrl = getSiteUrl();
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Flora Technologies',
-  url: siteUrl,
-  logo: `${siteUrl}/flora-logo.svg`,
-  image: `${siteUrl}/flora-logo.svg`,
-  description:
-    'Naturally Intelligent digital solutions for MSMEs, startups, and researchers—websites, e-commerce, AI, blockchain, and digital marketing.',
-  telephone: `+${CONTACT_PHONE_E164}`,
-  email: CONTACT_EMAIL,
-  address: {
-    '@type': 'PostalAddress',
-    addressCountry: 'IN',
-  },
-  areaServed: ['IN', 'Global'],
-};
+const description =
+  'Flora Technologies builds websites, online stores, learning platforms and AI chatbots for small businesses, startups, educators and researchers in India.';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Flora Technologies | Naturally Intelligent Digital Solutions',
-  description: truncateMetaDescription(
-    'Flora Technologies helps MSMEs, startups, and researchers with websites, e-commerce, AI, blockchain, SaaS, and digital marketing.',
-    165
-  ),
-  keywords: [
-    'Flora Technologies',
-    'web development India',
-    'MSME websites',
-    'e-commerce development',
-    'AI chatbot',
-    'blockchain solutions',
-    'LMS CRM SaaS',
-    'SEO services',
-    'PhD portfolio website',
-    'digital marketing India',
-  ],
+  title: 'Flora Technologies | Websites, software and AI for growing businesses',
+  description,
   applicationName: 'Flora Technologies',
   icons: {
-    icon: [{ url: '/flora-logo-only.svg', type: 'image/svg+xml' }],
-    shortcut: [{ url: '/flora-logo-only.svg', type: 'image/svg+xml' }],
-    apple: [{ url: '/flora-logo-only.svg', type: 'image/svg+xml' }],
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/flora-logo-only.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
   authors: [{ name: 'Flora Technologies', url: siteUrl }],
-  creator: 'Flora Technologies',
   publisher: 'Flora Technologies',
   formatDetection: { email: false, address: false, telephone: false },
   robots: {
@@ -67,85 +71,81 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: absoluteUrl('/'),
     siteName: 'Flora Technologies',
-    title: 'Flora Technologies | Naturally Intelligent Digital Solutions',
-    description: truncateMetaDescription(
-      'Naturally Intelligent digital solutions for MSMEs, startups, and researchers.',
-      160
-    ),
-    images: [
-      {
-        url: heroImage.src,
-        width: 1200,
-        height: 630,
-        alt: heroImage.alt,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
     title: 'Flora Technologies',
-    description: truncateMetaDescription(
-      'Naturally Intelligent digital solutions for MSMEs, startups, and researchers.',
-      160
-    ),
-    images: [heroImage.src],
+    description,
+    images: [DEFAULT_OG_IMAGE],
   },
-  alternates: {
-    languages: { 'en-IN': absoluteUrl('/') },
-  },
+  twitter: { card: 'summary_large_image', images: [DEFAULT_OG_IMAGE.url] },
 };
 
-export default function RootLayout({ children }) {
-  const year = new Date().getFullYear();
+export const viewport = { themeColor: '#16392a' };
+
+export default async function RootLayout({ children }) {
+  const services = orderServices(await getServices());
 
   return (
-    <html lang="en">
+    <html lang="en-IN" className={`${display.variable} ${body.variable} ${bodyExt.variable}`}>
       <body>
-        <ParallaxDecor />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <JsonLd data={siteJsonLd({ email: CONTACT_EMAIL, phoneE164: CONTACT_PHONE_E164 })} />
+        <a href="#content" className="skip-link">
+          Skip to content
+        </a>
         <header className="site-header">
-          <div className="layout-wrapper header-inner">
-            <span className="brand-bubble" aria-hidden="true">
-              <Image src="/flora-logo-only.svg" alt="" width={28} height={28} className="brand-bubble-logo" />
-            </span>
-            <Link href="/" className="brand">
-              <Image
-                src="/flora-text-only.svg"
-                alt="Flora Technologies"
-                width={176}
-                height={32}
-                className="brand-text-logo"
-                priority
-              />
-              <span className="brand-tech-text">Technologies</span>
+          <div className="wrap site-header-inner">
+            <Link href="/" className="brand" aria-label="Flora Technologies, home">
+              <Image src="/flora-logo-only.svg" alt="" width={44} height={42} priority unoptimized />
+              <span className="brand-name">
+                Flora <span>Technologies</span>
+              </span>
             </Link>
-            <MobileNav />
+            <SiteNav />
           </div>
         </header>
-        <main>
-          <PageTransition>{children}</PageTransition>
-        </main>
+        <main id="content">{children}</main>
         <footer className="site-footer">
-          <div className="layout-wrapper footer-inner">
-            <div className="footer-copy">
-              <p>Flora Technologies — Naturally Intelligent</p>
-              <p className="footer-tagline">Trusted by MSMEs, startups, and research professionals worldwide.</p>
-              <p className="footer-copyright">© {year} Flora Technologies. All rights reserved.</p>
+          <div className="wrap footer-grid">
+            <div className="footer-about">
+              <p className="footer-name">Flora Technologies</p>
+              <p>Naturally Intelligent. Websites, software and AI for growing businesses, made in India.</p>
             </div>
-            <div className="footer-links">
-              <Link href="/">Home</Link>
-              <Link href="/services">Services</Link>
-              <Link href="/contact">Get Consultation</Link>
+            <nav aria-label="Services">
+              <h2>Services</h2>
+              <ul>
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`}>{serviceLabel(s)}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Company">
+              <h2>Company</h2>
+              <ul>
+                <li><Link href="/about">About</Link></li>
+                <li><Link href="/portfolio">Work</Link></li>
+                <li><Link href="/blog">Blog</Link></li>
+                {industries.map((i) => (
+                  <li key={i.slug}>
+                    <Link href={`/industries/${i.slug}`}>{i.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div>
+              <h2>Contact</h2>
+              <ul>
+                <li><a href={contactTelHref}>{CONTACT_PHONE_DISPLAY}</a></li>
+                <li><a href={contactWhatsAppHref}>WhatsApp</a></li>
+                <li><a href={contactMailto} className="break">{CONTACT_EMAIL}</a></li>
+                <li><Link href="/contact">Contact form</Link></li>
+              </ul>
             </div>
           </div>
+          <div className="wrap footer-base">
+            <p>© {new Date().getFullYear()} Flora Technologies. All rights reserved.</p>
+          </div>
         </footer>
-        <StickyCta />
-        <AutoReveal />
       </body>
     </html>
   );

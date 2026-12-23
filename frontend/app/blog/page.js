@@ -3,6 +3,9 @@ import MediaFrame from '../../components/MediaFrame';
 import { getBlogPosts } from '../../lib/api';
 import { getBlogImage, listPageBanners } from '../../lib/imageMap';
 import { absoluteUrl, truncateMetaDescription } from '../../lib/seo';
+import { REVALIDATE_SECONDS } from '../../lib/api';
+
+export const revalidate = REVALIDATE_SECONDS;
 
 const desc = 'Guides on websites, AI chatbots, SEO, and digital growth for MSMEs and researchers.';
 

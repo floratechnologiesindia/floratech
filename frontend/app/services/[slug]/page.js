@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import MediaFrame from '../../../components/MediaFrame';
-import { getServiceBySlug, getServices } from '../../../lib/api';
+import { getServiceBySlug, getServices, REVALIDATE_SECONDS } from '../../../lib/api';
 import { getServiceImage } from '../../../lib/imageMap';
 import { buildDetailMetadata, getSiteUrl, serviceJsonLd } from '../../../lib/seo';
+
+export const revalidate = REVALIDATE_SECONDS;
 
 export async function generateStaticParams() {
   const list = await getServices();

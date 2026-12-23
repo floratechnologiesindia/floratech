@@ -3,6 +3,9 @@ import MediaFrame from '../../components/MediaFrame';
 import { getServices } from '../../lib/api';
 import { getServiceImage, listPageBanners } from '../../lib/imageMap';
 import { absoluteUrl, truncateMetaDescription } from '../../lib/seo';
+import { REVALIDATE_SECONDS } from '../../lib/api';
+
+export const revalidate = REVALIDATE_SECONDS;
 
 const desc =
   'Websites, e-commerce, CRM and SaaS, AI chatbots, blockchain, SEO, and academic portfolios for MSMEs and global clients.';

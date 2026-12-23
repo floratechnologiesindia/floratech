@@ -66,15 +66,9 @@ a {
 main,
 .site-header,
 .site-footer,
-.sticky-cta,
-.chatbot-demo {
+.sticky-cta {
   position: relative;
   z-index: 1;
-}
-
-/* Desktop / tablet: wrapper is transparent; children keep their own fixed positioning */
-.bottom-actions-fab {
-  display: contents;
 }
 
 .route-transition {
@@ -1120,76 +1114,6 @@ main,
   }
 }
 
-.chatbot-demo {
-  position: fixed;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 80;
-}
-
-.chatbot-fab {
-  border: none;
-  cursor: pointer;
-  padding: 0.85rem 1.2rem;
-  border-radius: 999px;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(135deg, #2a9d5c, var(--accent));
-  box-shadow: 0 14px 36px rgba(29, 139, 84, 0.28);
-}
-
-.chatbot-panel {
-  position: absolute;
-  bottom: 3.5rem;
-  left: 0;
-  width: min(340px, calc(100vw - 2rem));
-  padding: 1.25rem;
-}
-
-.chatbot-panel-title {
-  margin: 0 0 0.5rem;
-  font-weight: 700;
-}
-
-.chatbot-panel-copy {
-  margin: 0 0 1rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.chatbot-bubbles {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.chatbot-bubble {
-  padding: 0.65rem 0.85rem;
-  border-radius: 14px;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  max-width: 95%;
-}
-
-.chatbot-bubble.bot {
-  align-self: flex-start;
-  background: var(--accent-soft);
-  color: var(--text);
-}
-
-.chatbot-bubble.user {
-  align-self: flex-end;
-  background: rgba(18, 73, 33, 0.08);
-  color: var(--text);
-}
-
-.chatbot-cta {
-  width: 100%;
-  text-align: center;
-}
-
 .trust-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -1338,74 +1262,14 @@ main,
 
 }
 
-/* Tablet: clear the right-column sticky CTAs (641px–900px only; mobile uses stacked .bottom-actions-fab) */
-@media (max-width: 900px) and (min-width: 641px) {
-  .chatbot-demo {
-    bottom: 7.25rem;
-  }
-}
-
 @media (max-width: 640px) {
   .site-footer {
-    /* Scroll padding so footer clears fixed bottom UI; keep modest */
-    margin-bottom: 5.5rem;
+    /* Scroll padding so footer clears fixed sticky CTAs */
+    margin-bottom: 4.5rem;
   }
 
   .footer-links {
     display: none;
-  }
-
-  /* Stack: Demo chat on top, then Free consultation + Start project row */
-  .bottom-actions-fab {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-    position: fixed;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    z-index: 70;
-    pointer-events: none;
-  }
-
-  .bottom-actions-fab > * {
-    pointer-events: auto;
-  }
-
-  .bottom-actions-fab .chatbot-demo {
-    position: static;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    z-index: 2;
-    width: 100%;
-  }
-
-  .bottom-actions-fab .sticky-cta {
-    position: static;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    z-index: 1;
-  }
-
-  .bottom-actions-fab .chatbot-fab {
-    width: 100%;
-  }
-
-  .chatbot-panel {
-    left: 0;
-    right: 0;
-    width: auto;
-    max-width: none;
-    bottom: 3.25rem;
-  }
-
-  .chatbot-bubbles {
-    max-height: 45vh;
-    overflow-y: auto;
-    padding-right: 0.2rem;
   }
 }
 

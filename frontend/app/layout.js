@@ -2,11 +2,11 @@ import './globals.css';
 import Link from 'next/link';
 import Image from 'next/image';
 import StickyCta from '../components/StickyCta';
-import ChatbotDemo from '../components/ChatbotDemo';
 import PageTransition from '../components/PageTransition';
 import AutoReveal from '../components/AutoReveal';
 import ParallaxDecor from '../components/ParallaxDecor';
 import MobileNav from '../components/MobileNav';
+import { CONTACT_EMAIL, CONTACT_PHONE_E164 } from '../lib/contactInfo';
 import { absoluteUrl, getSiteUrl, truncateMetaDescription } from '../lib/seo';
 import { heroImage } from '../lib/imageMap';
 
@@ -21,8 +21,8 @@ const structuredData = {
   image: `${siteUrl}/flora-logo.svg`,
   description:
     'Naturally Intelligent digital solutions for MSMEs, startups, and researchers—websites, e-commerce, AI, blockchain, and digital marketing.',
-  telephone: '+919342524607',
-  email: 'floratechnologiesindia@gmail.com',
+  telephone: `+${CONTACT_PHONE_E164}`,
+  email: CONTACT_EMAIL,
   address: {
     '@type': 'PostalAddress',
     addressCountry: 'IN',
@@ -144,10 +144,7 @@ export default function RootLayout({ children }) {
             </div>
           </div>
         </footer>
-        <div className="bottom-actions-fab">
-          <ChatbotDemo />
-          <StickyCta />
-        </div>
+        <StickyCta />
         <AutoReveal />
       </body>
     </html>

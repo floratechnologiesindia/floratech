@@ -2,7 +2,7 @@
 # Upstreams = host ports published by production containers:
 #   Frontend (Next.js):  http://127.0.0.1:5050  -> container :3000
 #   Backend (Express):   http://127.0.0.1:5000  -> container :4000
-#   Admin (Vite preview): http://127.0.0.1:4174 -> container :4174
+#   Admin (Vite preview): http://127.0.0.1:5174 -> container :4174
 #
 # Public URLs:
 #   Site:  https://www.floratechnologies.in (and floratechnologies.in)
@@ -64,7 +64,7 @@ server {
     server_name admin.floratechnologies.in;
 
     location / {
-        proxy_pass         http://127.0.0.1:4174;
+        proxy_pass         http://127.0.0.1:5174;
         proxy_http_version 1.1;
 
         proxy_set_header   Host              $host;

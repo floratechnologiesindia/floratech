@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import MediaFrame from '../../../components/MediaFrame';
-import { getPortfolioBySlug, getPortfolioList } from '../../../lib/api';
+import { getPortfolioBySlug, getPortfolioList, REVALIDATE_SECONDS } from '../../../lib/api';
 import { getPortfolioImage } from '../../../lib/imageMap';
 import { buildDetailMetadata, getSiteUrl, portfolioCaseJsonLd } from '../../../lib/seo';
+
+export const revalidate = REVALIDATE_SECONDS;
 
 export async function generateStaticParams() {
   const list = await getPortfolioList();

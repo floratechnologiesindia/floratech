@@ -2,7 +2,7 @@
 # PRODUCTION ONLY — optimized builds, no source bind mounts, public HTTPS URLs
 # Command: docker compose -f docker-compose.prod.yml up --build -d
 # Requires a repo-root `.env` (copy from `.env.example`) with JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD.
-# Host nginx: see nginx.conf.example (www → :5050, api → :5000, admin → :4174)
+# Host nginx: see nginx.conf.example (www → :5050, api → :5000, admin → :5174)
 # Do NOT mix with docker-compose.yml for the same project name if you need clean separation.
 # =============================================================================
 
@@ -27,6 +27,9 @@ services:
       - CORS_ORIGINS=${CORS_ORIGINS:-https://www.floratechnologies.in,https://floratechnologies.in,https://admin.floratechnologies.in}
     ports:
       - '5000:4000'
+    volumes:
+      # Persist uploaded / curated media across rebuilds
+      - backend_uploads:/app/uploads
     depends_on:
       - mongo
     restart: unless-stopped
@@ -57,10 +60,12 @@ services:
       args:
         VITE_API_URL: ${VITE_API_URL:-https://api.floratechnologies.in/api}
     ports:
-      - '4174:4174'
+      # Host 5174 matches live nginx admin.floratechnologies.in → 127.0.0.1:5174
+      - '5174:4174'
     depends_on:
       - backend
     restart: unless-stopped
 
 volumes:
   mongo_data:
+  backend_uploads:

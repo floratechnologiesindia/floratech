@@ -14,10 +14,19 @@ function serverApiBase() {
   return base.replace(/\/$/, '');
 }
 
+function publicApiBase() {
+  // Browser / next/image must use the public API host, not the internal Docker DNS name.
+  const base =
+    process.env.NEXT_PUBLIC_API_URL ||
+    process.env.API_URL ||
+    'http://127.0.0.1:4000';
+  return base.replace(/\/$/, '');
+}
+
 function toAssetUrl(pathOrUrl) {
   if (!pathOrUrl) return '';
   if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
-  return `${serverApiBase()}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+  return `${publicApiBase()}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
 }
 
 async function fetchFromApi(path) {

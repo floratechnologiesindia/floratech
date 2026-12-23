@@ -3,6 +3,9 @@ import MediaFrame from '../../components/MediaFrame';
 import { getPortfolioList } from '../../lib/api';
 import { getPortfolioImage, listPageBanners } from '../../lib/imageMap';
 import { absoluteUrl, truncateMetaDescription } from '../../lib/seo';
+import { REVALIDATE_SECONDS } from '../../lib/api';
+
+export const revalidate = REVALIDATE_SECONDS;
 
 const desc = 'Case studies for MSMEs, SaaS, e-commerce, and academic research portfolios.';
 

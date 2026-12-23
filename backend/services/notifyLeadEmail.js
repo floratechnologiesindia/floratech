@@ -1,8 +1,7 @@
 import nodemailer from 'nodemailer';
 
-/** Comma-separated default if LEAD_NOTIFY_EMAIL is unset */
-const DEFAULT_NOTIFY_TO =
-  'floratechnologiesindia@gmail.com,kernelogy@gmail.com,manuelamalraj2013@gmail.com';
+/** Default recipient when LEAD_NOTIFY_EMAIL is unset — primary contact inbox */
+const DEFAULT_NOTIFY_TO = 'floratechnologiesindia@gmail.com';
 
 function parseNotifyRecipients() {
   const raw = (process.env.LEAD_NOTIFY_EMAIL || DEFAULT_NOTIFY_TO).trim();
@@ -79,6 +78,7 @@ export async function sendNewLeadEmail(lead) {
     await buildTransporter().sendMail({
       from,
       to,
+      replyTo: lead.email || undefined,
       subject: `New lead: ${lead.name} — ${lead.service}`,
       text: lines.join('\n'),
       html,

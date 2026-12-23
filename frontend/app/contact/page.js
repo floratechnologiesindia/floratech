@@ -1,6 +1,13 @@
 import Link from 'next/link';
 import ContactForm from '../../components/ContactForm';
 import MediaFrame from '../../components/MediaFrame';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  contactMailto,
+  contactTelHref,
+  contactWhatsAppHref,
+} from '../../lib/contactInfo';
 import { pageImages } from '../../lib/imageMap';
 import { absoluteUrl, truncateMetaDescription } from '../../lib/seo';
 
@@ -54,7 +61,7 @@ export default function ContactPage() {
           <h2>Instant support</h2>
           <p>Connect with Flora Technologies on WhatsApp for a quick digital consultation.</p>
           <Link
-            href="https://wa.me/919342524607"
+            href={contactWhatsAppHref}
             className="button button-secondary"
             target="_blank"
             rel="noopener noreferrer"
@@ -64,13 +71,13 @@ export default function ContactPage() {
           <div className="info-group">
             <strong>Email</strong>
             <p>
-              <Link href="mailto:floratechnologiesindia@gmail.com">floratechnologiesindia@gmail.com</Link>
+              <Link href={contactMailto}>{CONTACT_EMAIL}</Link>
             </p>
           </div>
           <div className="info-group">
             <strong>Phone</strong>
             <p>
-              <Link href="tel:+919342524607">+91 93425 24607</Link>
+              <Link href={contactTelHref}>{CONTACT_PHONE_DISPLAY}</Link>
             </p>
           </div>
         </div>

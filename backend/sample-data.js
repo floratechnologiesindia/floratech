@@ -92,26 +92,164 @@ const services = [
 
 const portfolio = [
   {
-    title: 'Green Bento Foods',
-    slug: 'green-bento-foods',
-    client: 'Green Bento Foods',
+    title: 'I Cred Technologys',
+    slug: 'icred-technologys',
+    client: 'I Cred Technologys',
     industry: 'MSME',
-    summary: 'A full e-commerce launch for a premium food brand with inventory and order automation.',
-    challenges: 'Sales were mostly offline; manual orders limited scale and visibility.',
-    solution: 'E-commerce storefront with catalog, secure checkout, and order workflows aligned to their operations.',
-    results: '50% uplift in monthly online sales and streamlined order processing.',
-    tags: ['ecommerce', 'msme'],
+    imageUrl: '/uploads/portfolio/portfolio-icred.jpg',
+    imageAlt: 'I Cred Technologys electronics home fittings storefront',
+    summary:
+      'Business website and product catalogue for an Erode-based fittings supplier covering DTH dish mounts, TV wall brackets, and RO plant fittings.\n\nLive site: https://icredtechnologys.com',
+    challenges:
+      'The business needed a clear online presence to explain product categories, support local buyers across Tamil Nadu, and make contact paths (phone, email, WhatsApp) obvious.',
+    solution:
+      'Built a fast product-focused website with catalogue browsing, category messaging for DTH/TV/RO fittings, about and contact flows, and admin-managed product listings.',
+    results:
+      'Customers can discover fittings online, understand installation-friendly options, and reach the Avalpoondurai, Erode team directly. Live at https://icredtechnologys.com.',
+    tags: ['website', 'catalogue', 'msme'],
+    metaTitle: 'I Cred Technologys | Flora Technologies Portfolio',
+    metaDescription:
+      'Case study: electronics home fittings website and product catalogue for I Cred Technologys in Erode, Tamil Nadu.',
   },
   {
-    title: 'Dr. Priya Sharma Research Portfolio',
-    slug: 'priya-sharma-portfolio',
-    client: 'Dr. Priya Sharma',
+    title: 'NutriFreaks',
+    slug: 'nutrifreaks-crm',
+    client: 'NutriFreaks',
+    industry: 'Health & Nutrition',
+    imageUrl: '/uploads/portfolio/portfolio-nutrition.jpg',
+    imageAlt: 'NutriFreaks personalized meal plans and nutrition website',
+    summary:
+      'Digital presence for customized meal plans delivered to the doorstep, with consultation booking and nutrition-focused content.\n\nLive site: https://nutrifreaks.com',
+    challenges:
+      'NutriFreaks needed a trustworthy wellness brand site that explains personalized meal plans, dietician follow-ups, and subscription flexibility while converting visitors into consultations.',
+    solution:
+      'Delivered a conversion-oriented website with meal-plan storytelling, free consultation CTAs, education content (facts & myths), and clear journeys for personalized nutrition onboarding.',
+    results:
+      'Prospects can explore plans, book consultations, and understand the NutriFreaks difference online. Live at https://nutrifreaks.com.',
+    tags: ['website', 'nutrition', 'crm'],
+    metaTitle: 'NutriFreaks | Flora Technologies Portfolio',
+    metaDescription:
+      'Case study: personalized meal-plan and nutrition website for NutriFreaks.',
+  },
+  {
+    title: 'EngLeash Academy',
+    slug: 'engleash-academy-lms',
+    client: 'EngLeash Academy',
+    industry: 'Education',
+    imageUrl: '/uploads/portfolio/portfolio-education.jpg',
+    imageAlt: 'EngLeash Academy spoken English and IELTS training platform',
+    summary:
+      'All-in-one English learning hub for Spoken English, IELTS, TOEFL, PTE, OET, and additional language training from Madurai.\n\nLive site: https://engleashacademy.com',
+    challenges:
+      'The academy needed a digital hub that presents courses, free learning resources, demos, and training services in one discoverable experience for students.',
+    solution:
+      'Built a learning-focused website covering course catalogue, institute story, student proof, free resources, and booking/login paths for EngLeash programs.',
+    results:
+      'Learners can explore communicative English and exam-prep offerings, watch demos, and start training online. Live at https://engleashacademy.com.',
+    tags: ['website', 'lms', 'education'],
+    metaTitle: 'EngLeash Academy | Flora Technologies Portfolio',
+    metaDescription:
+      'Case study: English language learning website for EngLeash Academy covering IELTS, TOEFL, PTE, and spoken English.',
+  },
+  {
+    title: 'Dr. Karthikeyan Research Portfolio',
+    slug: 'karthikeyan-ramanujam-portfolio',
+    client: 'Dr. Karthikeyan Ramanujam',
     industry: 'Research',
-    summary: 'A modern academic portfolio highlighting publications, conferences, and collaborations.',
-    challenges: 'Research impact was hard to discover online; no single professional hub for collaborators.',
-    solution: 'Structured portfolio with publications, talks, and clear contact paths for academic outreach.',
-    results: 'Increased research inquiries and speaking invitations.',
+    imageUrl: '/uploads/portfolio/portfolio-karthikeyan.jpg',
+    imageAlt: 'Academic research portfolio for circadian rhythm and sleep science',
+    summary:
+      'Academic research portfolio advancing circadian biology, sleep science, and mental health—with publications and research themes presented clearly.\n\nLive site: https://karthikeyanramanujam.net',
+    challenges:
+      'Research impact and publications needed a professional, globally accessible hub that explains circadian rhythm and sleep-science focus areas.',
+    solution:
+      'Designed a scholarly portfolio site with research themes, publications navigation, and messaging around biological rhythms, sleep, metabolism, and neurological disorders.',
+    results:
+      'Collaborators and readers can explore Dr. Karthikeyan’s research focus and publications from one authoritative site. Live at https://karthikeyanramanujam.net.',
     tags: ['portfolio', 'research', 'academia'],
+    metaTitle: 'Dr. Karthikeyan Portfolio | Flora Technologies',
+    metaDescription:
+      'Case study: circadian rhythm and sleep research portfolio website for Dr. Karthikeyan Ramanujam.',
+  },
+  {
+    title: 'ExamsDaily',
+    slug: 'examsdaily',
+    client: 'MATHY EXAMSDAILY PRIVATE LIMITED',
+    industry: 'EdTech',
+    imageUrl: '/uploads/portfolio/portfolio-examsdaily.jpg',
+    imageAlt: 'ExamsDaily competitive exam preparation platform',
+    summary:
+      'Large-scale exam preparation platform with courses, test packs, mock tests, quizzes, and multilingual learning for competitive exams.\n\nLive site: https://examsdaily.in',
+    challenges:
+      'ExamsDaily needed a student-facing product experience that packages courses, test series, live learning, and practice workflows for high-volume competitive exam preparation.',
+    solution:
+      'Supported a complete exam-prep destination covering courses, test packs, mock tests, quizzes, score analysis, and multilingual study journeys for aspirants.',
+    results:
+      'Students can learn, practice, and improve through structured digital preparation flows. Live at https://examsdaily.in.',
+    tags: ['lms', 'edtech', 'saas'],
+    metaTitle: 'ExamsDaily | Flora Technologies Portfolio',
+    metaDescription:
+      'Case study: competitive exam preparation platform for ExamsDaily with courses, mocks, and test series.',
+  },
+  {
+    title: 'RBS Silver Jewellery',
+    slug: 'rbs-silver-jewellery',
+    client: 'RBS Silver Jewellery',
+    industry: 'MSME',
+    imageUrl: '/uploads/portfolio/portfolio-rbssilver.jpg',
+    imageAlt: 'RBS Silver Jewellery e-commerce and collection showcase',
+    summary:
+      'Digital storefront for a Ramanathapuram silver and spiritual jewellery brand covering collections, products, and savings plans.\n\nLive site: https://rbssilver.in',
+    challenges:
+      'The jeweller needed an elegant online catalogue that builds trust around purity, showcases silver and GP collections, and supports local customer discovery.',
+    solution:
+      'Built a brand website with featured pieces, collections, product browsing, about story, and clear positioning for silver ornaments, spiritual malas, and gold-plated silver jewellery.',
+    results:
+      'Customers can explore collections and understand the brand’s five-year local trust story online. Live at https://rbssilver.in.',
+    tags: ['ecommerce', 'jewellery', 'msme'],
+    metaTitle: 'RBS Silver Jewellery | Flora Technologies Portfolio',
+    metaDescription:
+      'Case study: silver jewellery website and collections experience for RBS Silver Jewellery, Ramanathapuram.',
+  },
+  {
+    title: 'TheEng Student Portal',
+    slug: 'theeng-student-portal',
+    client: 'TheEng',
+    industry: 'Education',
+    imageUrl: '/uploads/portfolio/portfolio-theeng.jpg',
+    imageAlt: 'TheEng student courses, quizzes, and TET/TRB learning portal',
+    summary:
+      'Learning platform for students and teachers with courses, tests, quizzes, and educator tracks such as TET/TRB.\n\nLive site: https://theeng.in',
+    challenges:
+      'TheEng needed a structured student portal where learners practice by class/subject while teachers follow TET/TRB-focused learning tracks.',
+    solution:
+      'Delivered a courses–tests–quizzes portal with student workspaces, teacher tracks, login, and measurable practice flows for school and educator preparation.',
+    results:
+      'Students and teachers can enrol, practise, and track learning in one portal. Live at https://theeng.in.',
+    tags: ['lms', 'education', 'saas'],
+    metaTitle: 'TheEng Student Portal | Flora Technologies Portfolio',
+    metaDescription:
+      'Case study: student and TET/TRB learning portal for TheEng with courses, tests, and quizzes.',
+  },
+  {
+    title: 'NGPM & SMPM Trust',
+    slug: 'ngpm-smpm-trust',
+    client: 'NGPM & SMPM',
+    industry: 'Nonprofit',
+    imageUrl: '/uploads/portfolio/portfolio-ngpm.jpg',
+    imageAlt: 'NGPM and SMPM mission trust website for Gospel outreach and community care',
+    summary:
+      'Mission website for Nehemiah New Generation Partakers Movement Trust (NGPM) and Salvation Mission Partaker Movement (SMPM), covering outreach, education, and community transformation.\n\nLive site: https://www.ngpmandsmpm.org',
+    challenges:
+      'The trust needed a bilingual, credible digital home to share mission impact, sermons/magazines/events, leadership, and donation pathways across India and neighbouring countries.',
+    solution:
+      'Built an information-rich nonprofit site with mission stats, vision 2030, about/ethos, neighbour-country vision, content sections, and clear contact/donation guidance.',
+    results:
+      'Supporters can learn the mission story, explore updates, and engage through prayer, giving, and partnership. Live at https://www.ngpmandsmpm.org.',
+    tags: ['website', 'nonprofit', 'mission'],
+    metaTitle: 'NGPM & SMPM Trust | Flora Technologies Portfolio',
+    metaDescription:
+      'Case study: mission and nonprofit website for NGPM and SMPM covering outreach, education, and community care.',
   },
 ];
 

@@ -1,10 +1,12 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import MediaFrame from '../../../components/MediaFrame';
-import { getBlogBySlug, getBlogPosts } from '../../../lib/api';
+import { getBlogBySlug, getBlogPosts, REVALIDATE_SECONDS } from '../../../lib/api';
 import { getBlogImage } from '../../../lib/imageMap';
 import { blogPostingJsonLd, buildDetailMetadata, getSiteUrl } from '../../../lib/seo';
 import { sanitizeBlogHtml } from '../../../lib/sanitizeBlogHtml';
+
+export const revalidate = REVALIDATE_SECONDS;
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();

@@ -9,7 +9,7 @@ A complete production-ready website and admin system for Flora Technologies.
 | **Docker Compose file** | `docker-compose.yml` | `docker-compose.prod.yml` (standalone; do not merge with dev file) |
 | **Command** | `docker compose up --build` | `docker compose -f docker-compose.prod.yml up --build -d` |
 | **Frontend URL** | `http://localhost:3000` | Host `http://127.0.0.1:5050` → nginx → `https://www.floratechnologies.in` |
-| **API URL** | `http://localhost:4000` | Host `http://127.0.0.1:5000` → nginx → `https://api.floratechnologies.in` |
+| **API URL** | `http://localhost:4001` (compose maps container `:4000` → host **4001** to avoid clashes) | Host `http://127.0.0.1:5000` → nginx → `https://api.floratechnologies.in` |
 | **Admin** | Vite dev `http://localhost:5174` | `https://admin.floratechnologies.in` → nginx → `127.0.0.1:4174` |
 | **NODE_ENV** | `development` | `production` |
 | **Source mounts** | Yes (`./backend`, `./frontend`, `./admin` → hot reload) | No (image-only) |
@@ -112,7 +112,7 @@ Uses **`docker-compose.yml`** only (development stack).
    ```bash
    docker compose up --build
    ```
-3. Services: Mongo `27017`, API `4000`, site `3000`, admin dev `5174` — all **localhost** URLs in compose (see table above).
+3. Services: Mongo (internal only), API **`http://localhost:4001`**, site **`http://localhost:3000`**, admin **`http://localhost:5174`**.
 
 ## Docker production setup
 

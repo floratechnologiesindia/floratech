@@ -78,6 +78,38 @@ export const industryImages = {
 };
 
 export const portfolioImages = {
+  'icred-technologys': {
+    src: '/images/flora/portfolio-icred.jpg',
+    alt: 'Electronics home fittings and product catalogue website',
+  },
+  'nutrifreaks-crm': {
+    src: '/images/flora/portfolio-nutrition.jpg',
+    alt: 'Personalized nutrition meal plans and wellness brand website',
+  },
+  'engleash-academy-lms': {
+    src: '/images/flora/portfolio-education.jpg',
+    alt: 'Spoken English and IELTS training academy platform',
+  },
+  'karthikeyan-ramanujam-portfolio': {
+    src: '/images/flora/portfolio-karthikeyan.jpg',
+    alt: 'Circadian rhythm and sleep science research portfolio',
+  },
+  'examsdaily': {
+    src: '/images/flora/portfolio-examsdaily.jpg',
+    alt: 'Competitive exam preparation courses and mock tests platform',
+  },
+  'rbs-silver-jewellery': {
+    src: '/images/flora/portfolio-rbssilver.jpg',
+    alt: 'Silver jewellery collections and brand storefront',
+  },
+  'theeng-student-portal': {
+    src: '/images/flora/portfolio-theeng.jpg',
+    alt: 'Student courses, quizzes, and TET/TRB learning portal',
+  },
+  'ngpm-smpm-trust': {
+    src: '/images/flora/portfolio-ngpm.jpg',
+    alt: 'Mission trust website for outreach and community transformation',
+  },
   'green-bento-foods': {
     src: '/images/flora/portfolio-food.jpg',
     alt: 'Fresh packaged food and sustainable brand retail concept',

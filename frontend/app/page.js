@@ -14,6 +14,9 @@ import {
   trustImages,
 } from '../lib/imageMap';
 import { absoluteUrl, truncateMetaDescription } from '../lib/seo';
+import { REVALIDATE_SECONDS } from '../lib/api';
+
+export const revalidate = REVALIDATE_SECONDS;
 
 export const metadata = {
   title: 'Naturally Intelligent Digital Solutions for MSMEs, Startups & Researchers',

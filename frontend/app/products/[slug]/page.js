@@ -4,6 +4,7 @@ import Link from 'next/link';
 import CtaBand from '../../../components/CtaBand';
 import FaqList from '../../../components/FaqList';
 import JsonLd from '../../../components/JsonLd';
+import FeatureRows from '../../../components/FeatureRows';
 import PageHeader from '../../../components/PageHeader';
 import { getProductBySlug, products } from '../../../lib/products';
 import { buildDetailMetadata, productJsonLd } from '../../../lib/seo';
@@ -43,10 +44,23 @@ export default function ProductDetail({ params }) {
         title={product.name}
         lead={product.summary}
       >
-        <a href={product.url} className="button button-primary" target="_blank" rel="noopener">
-          Visit {product.host}
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
+        <div className="actions">
+          {product.trialUrl && (
+            <a href={product.trialUrl} className="button button-primary" target="_blank" rel="noopener">
+              Start a free trial
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          )}
+          <a
+            href={product.url}
+            className={`button ${product.trialUrl ? 'button-outline' : 'button-primary'}`}
+            target="_blank"
+            rel="noopener"
+          >
+            Visit {product.host}
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
       </PageHeader>
 
       <section className="section">
@@ -71,6 +85,10 @@ export default function ProductDetail({ params }) {
           </div>
           <aside className="facts">
             <dl>
+              <div>
+                <dt>Made for</dt>
+                <dd>{product.audience}</dd>
+              </div>
               <div>
                 <dt>Price</dt>
                 <dd>{product.price}</dd>
@@ -101,33 +119,85 @@ export default function ProductDetail({ params }) {
       <section className="section section-tint">
         <div className="wrap">
           <div className="section-head">
-            <h2>What it does</h2>
+            <h2>Features</h2>
+            {product.imageNote && <p>{product.imageNote}</p>}
+          </div>
+          <FeatureRows items={product.features} />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap split split-spaced">
+          <h2>Also included</h2>
+          <ul className="extras">
+            {product.extras.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-ruled">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Getting started</h2>
+          </div>
+          <ol className="steps steps-three">
+            {product.steps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section-dark">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Case study: how we built {product.name}</p>
+            <h2>{product.caseStudy.title}</h2>
+          </div>
+          <div className="case-columns">
+            <div>
+              <h3>The problem</h3>
+              <p>{product.caseStudy.problem}</p>
+            </div>
+            <div>
+              <h3>What we built</h3>
+              <p>{product.caseStudy.built}</p>
+            </div>
+            <div>
+              <h3>Where it is today</h3>
+              <p>{product.caseStudy.today}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>{product.examples.title}</h2>
           </div>
           <ul className="service-list">
-            {product.features.map((f) => (
-              <li key={f.title}>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
+            {product.examples.items.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap split split-spaced">
-          <div className="facts">
-            <h2>Made for</h2>
-            <ul>
-              {product.audience.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="facts">
+      <section className="section section-ruled">
+        <div className="wrap split">
+          <div className="section-head">
             <h2>Common questions</h2>
-            <FaqList items={product.faqs} />
           </div>
+          <FaqList items={product.faqs} />
         </div>
       </section>
 

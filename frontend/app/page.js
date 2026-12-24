@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import CtaBand from '../components/CtaBand';
 import FaqList from '../components/FaqList';
+import ProductGallery from '../components/ProductGallery';
 import ServiceList from '../components/ServiceList';
 import WorkGallery from '../components/WorkGallery';
 import WorkIndex from '../components/WorkIndex';
 import { getPortfolioList, getServices, REVALIDATE_SECONDS } from '../lib/api';
 import { arrangeCases } from '../lib/portfolio';
+import { products } from '../lib/products';
 import { industries, pricingPackages } from '../lib/siteData';
 import { buildDetailMetadata } from '../lib/seo';
 
@@ -93,6 +95,16 @@ export default async function HomePage() {
       </section>
 
       <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Our own products</h2>
+            <p>Software we build and run ourselves, ready to use without a custom project.</p>
+          </div>
+          <ProductGallery items={products} />
+        </div>
+      </section>
+
+      <section className="section section-ruled">
         <div className="wrap split">
           <div className="section-head">
             <h2>Who we help</h2>

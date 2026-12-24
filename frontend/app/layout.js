@@ -14,6 +14,7 @@ import {
 } from '../lib/contactInfo';
 import { getServices } from '../lib/api';
 import { orderServices, serviceLabel } from '../lib/serviceContent';
+import { products } from '../lib/products';
 import { industries } from '../lib/siteData';
 import { DEFAULT_OG_IMAGE, getSiteUrl, siteJsonLd } from '../lib/seo';
 
@@ -140,6 +141,16 @@ export default async function RootLayout({ children }) {
                 <li><a href={contactMailto} className="break">{CONTACT_EMAIL}</a></li>
                 <li><Link href="/contact">Contact form</Link></li>
               </ul>
+              <nav aria-label="Products" className="footer-products">
+                <h2>Products</h2>
+                <ul>
+                  {products.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/products/${p.slug}`}>{p.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
           </div>
           <div className="wrap footer-base">

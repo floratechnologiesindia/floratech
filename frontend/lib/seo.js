@@ -203,6 +203,22 @@ export function serviceJsonLd(service, siteUrl) {
   };
 }
 
+/** @param {object} product An entry from lib/products.js */
+export function productJsonLd(product) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: product.name,
+    description: product.metaDescription,
+    applicationCategory: product.applicationCategory,
+    operatingSystem: product.operatingSystem,
+    url: product.url,
+    mainEntityOfPage: absoluteUrl(`/products/${product.slug}`),
+    image: absoluteUrl(product.screenshot),
+    publisher: orgRef(),
+  };
+}
+
 /**
  * @param {object} item
  * @param {string} siteUrl

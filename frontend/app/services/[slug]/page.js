@@ -4,9 +4,11 @@ import CtaBand from '../../../components/CtaBand';
 import FaqList from '../../../components/FaqList';
 import JsonLd from '../../../components/JsonLd';
 import PageHeader from '../../../components/PageHeader';
+import ProductGallery from '../../../components/ProductGallery';
 import WorkIndex from '../../../components/WorkIndex';
 import { getPortfolioList, getServiceBySlug, getServices, REVALIDATE_SECONDS } from '../../../lib/api';
 import { presentCase } from '../../../lib/portfolio';
+import { getProductsForService } from '../../../lib/products';
 import { buildDetailMetadata, getSiteUrl, serviceJsonLd } from '../../../lib/seo';
 import { getServiceContent, orderServices, serviceLabel } from '../../../lib/serviceContent';
 
@@ -42,6 +44,7 @@ export default async function ServiceDetail({ params }) {
 
   const content = getServiceContent(service.slug);
   const work = portfolio.filter((p) => content?.work.includes(p.slug)).map(presentCase);
+  const ready = getProductsForService(service.slug);
   const others = orderServices(services).filter((s) => s.slug !== service.slug);
 
   return (
@@ -92,6 +95,18 @@ export default async function ServiceDetail({ params }) {
           </aside>
         </div>
       </section>
+
+      {ready.length > 0 && (
+        <section className="section section-ruled">
+          <div className="wrap split">
+            <div className="section-head">
+              <h2>Ready to use</h2>
+              <p>We also make a product for this. It may be all you need.</p>
+            </div>
+            <ProductGallery items={ready} />
+          </div>
+        </section>
+      )}
 
       {work.length > 0 && (
         <section className="section section-tint">

@@ -17,6 +17,8 @@ const SERVICE_OPTIONS = [
     value: 'Portfolio Websites for PhD Scholars & Scientists',
     label: 'PhD & scientist portfolio websites',
   },
+  { value: 'Classbo', label: 'Classbo (coaching class software)' },
+  { value: 'AiVert', label: 'AiVert (WhatsApp Business workspace)' },
 ];
 
 function apiBase() {
@@ -88,7 +90,7 @@ export default function ContactForm() {
         What do you need?
         <select name="service" required defaultValue="">
           <option value="" disabled>
-            Choose a service
+            Choose a service or product
           </option>
           {SERVICE_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>

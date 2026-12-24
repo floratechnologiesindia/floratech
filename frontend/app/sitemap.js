@@ -1,4 +1,5 @@
 import { getServices, getPortfolioList, getBlogPosts } from '../lib/api';
+import { products } from '../lib/products';
 import { industries } from '../lib/siteData';
 import { getSiteUrl } from '../lib/seo';
 
@@ -21,6 +22,7 @@ export default async function sitemap() {
   const entries = [
     '/',
     '/services',
+    '/products',
     '/portfolio',
     '/industries',
     '/about',
@@ -29,6 +31,12 @@ export default async function sitemap() {
   ].map((path) => ({
     url: `${siteUrl}${path}`,
   }));
+
+  products.forEach((p) => {
+    entries.push({
+      url: `${siteUrl}/products/${p.slug}`,
+    });
+  });
 
   industries.forEach((i) => {
     entries.push({

@@ -30,6 +30,12 @@ export default function AboutPage() {
               That idea shapes how we work. We start from what your business needs to do, choose the simplest technology
               that does it well, and build so that you can add to it later.
             </p>
+            <h2>Our own products</h2>
+            <p>
+              We also build and run software of our own. <Link href="/products/classbo">Classbo</Link> helps coaching
+              classes manage courses, tests and fees, and <Link href="/products/aivert">AiVert</Link> gives teams a
+              shared inbox for WhatsApp Business.
+            </p>
             <h2>Our mission</h2>
             <p>
               To make advanced technology simple, affordable and useful for growing organisations, and to build digital

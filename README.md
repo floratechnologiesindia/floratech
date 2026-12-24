@@ -137,4 +137,5 @@ docker compose -f docker-compose.prod.yml up --build -d
 
 - `frontend/lib/serviceContent.js`: longer service page copy, search titles and FAQs. Text edited in the admin panel takes priority for titles, summaries and search titles.
 - `frontend/lib/siteData.js`: industries, pricing, and the fallback content used when the API is unreachable. The Docker build always uses the fallback, so keep it to real client work.
+- `frontend/lib/products.js`: Flora's own products (Classbo, AiVert), including the starting prices shown on the site. Screenshots are in `frontend/public/images/products/` (1350x648).
 - `frontend/public/images/work/`: client site screenshots. Add `<portfolio-slug>.webp` (1350x648) and list the slug in `frontend/lib/portfolio.js`.

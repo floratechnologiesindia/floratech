@@ -30,7 +30,7 @@ export const serviceContent = {
         a: 'Our Starter package is ₹45,000 and covers a business website with core pages, a contact form and hosting guidance. The Growth package, at ₹95,000, adds SEO, CRM integration and analytics.',
       },
     ],
-    work: ['icred-technologys', 'nutrifreaks-crm', 'ngpm-smpm-trust'],
+    work: ['harini-air-cool-zone', 'dinesh-associates', 'option-bigboss', 'icred-technologys', 'nutrifreaks-crm', 'ngpm-smpm-trust'],
   },
   'ecommerce-development': {
     // [text seeded into the CMS, wording to show instead]
@@ -58,7 +58,7 @@ export const serviceContent = {
         a: 'Yes. A catalogue with enquiry buttons is a sensible first step, and we can build it so that checkout can be added when you need it.',
       },
     ],
-    work: ['rbs-silver-jewellery', 'icred-technologys'],
+    work: ['icred-technologys'],
   },
   'crm-lms-saas-platforms': {
     // [text seeded into the CMS, wording to show instead]
@@ -86,7 +86,7 @@ export const serviceContent = {
         a: 'Usually, yes. If a tool offers an API, we can exchange data with it.',
       },
     ],
-    work: ['examsdaily', 'theeng-student-portal'],
+    work: ['examsdaily'],
   },
   'lms-crm-enterprise-platforms': {
     // [text seeded into the CMS, wording to show instead]
@@ -114,7 +114,7 @@ export const serviceContent = {
         a: 'Yes. Each role gets its own permissions, so students, teachers and administrators see only what they need.',
       },
     ],
-    work: ['examsdaily', 'engleash-academy-lms', 'theeng-student-portal'],
+    work: ['examsdaily', 'engleash-academy-lms'],
   },
   'ai-chatbot-solutions': {
     // [text seeded into the CMS, wording to show instead]

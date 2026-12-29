@@ -87,7 +87,7 @@ export const industries = [
       'Local and national search visibility',
     ],
     services: ['static-dynamic-websites', 'ecommerce-development', 'digital-marketing-seo'],
-    work: ['icred-technologys', 'rbs-silver-jewellery', 'nutrifreaks-crm'],
+    work: ['harini-air-cool-zone', 'dinesh-associates', 'icred-technologys', 'nutrifreaks-crm'],
   },
   {
     title: 'Startups',
@@ -105,7 +105,7 @@ export const industries = [
       'AI features inside your product',
     ],
     services: ['crm-lms-saas-platforms', 'ai-chatbot-solutions', 'static-dynamic-websites'],
-    work: ['examsdaily', 'theeng-student-portal'],
+    work: ['examsdaily'],
   },
   {
     title: 'Researchers and scientists',
@@ -148,6 +148,58 @@ export const industries = [
 
 /** Shown when the API is unreachable, including during the Docker build. Keep to real client work. */
 export const portfolio = [
+  // showWithoutCms: listed even when the CMS has no entry for the slug. A CMS entry with the same slug wins.
+  {
+    title: 'Harini Air Cool Zone',
+    slug: 'harini-air-cool-zone',
+    showWithoutCms: true,
+    client: 'Harini Air Cool Zone',
+    industry: 'MSME',
+    summary:
+      'Business website for a Madurai company that sells, installs and services air conditioning for buses and coaches.\n\nLive site: https://hacz.in',
+    solution:
+      'A website that presents the sales, installation and maintenance services, a product range covering rooftop AC units, compressors, fans, blowers and controls, and the kinds of fleet the company works with. Each product has an "Ask for price" button, and the enquiry form opens WhatsApp with the message already written.',
+    results:
+      'Bus and coach operators can look through the products, ask for a price on WhatsApp and get directions to the shop at the Omni Bus Stand in Mattuthavani.',
+    tags: ['website', 'catalogue', 'msme'],
+    metaTitle: 'Harini Air Cool Zone case study',
+    metaDescription:
+      'Case study: website and product range for Harini Air Cool Zone, a bus and coach air conditioning company in Madurai.',
+  },
+  {
+    title: 'Dinesh Associates',
+    slug: 'dinesh-associates',
+    showWithoutCms: true,
+    client: 'Dinesh Associates',
+    industry: 'Real estate',
+    summary:
+      'Website for a Madurai property firm offering valuations, construction and real estate services.\n\nLive site: https://dineshassociates.com',
+    solution:
+      'A website that sets out the three services in detail, from bank loan valuations to house construction and property buying help. It also explains how the firm works step by step and includes a gallery, a location map and an enquiry form that opens WhatsApp.',
+    results:
+      'Property owners and buyers can see what the firm handles, and then call, send a WhatsApp message or get directions to the office on Bye Pass Road.',
+    tags: ['website', 'real estate'],
+    metaTitle: 'Dinesh Associates case study',
+    metaDescription:
+      'Case study: website for Dinesh Associates, a property valuation, construction and real estate firm in Madurai.',
+  },
+  {
+    title: 'Option BigBoss',
+    slug: 'option-bigboss',
+    showWithoutCms: true,
+    client: 'Option BigBoss',
+    industry: 'Education',
+    summary:
+      'Course website for a stock market education provider teaching price action, market structure and trading psychology.\n\nLive site: https://optionbigboss.in',
+    solution:
+      'A website with pages for the Price Action and SMC courses, the PRIME membership community and common questions. Enquiries go to WhatsApp, and the site carries an educational disclaimer alongside its refund and privacy policies.',
+    results:
+      'Learners can compare the two courses, see what each one covers and enquire on WhatsApp or join the free Telegram channel.',
+    tags: ['website', 'education'],
+    metaTitle: 'Option BigBoss case study',
+    metaDescription:
+      'Case study: course website for Option BigBoss, a stock market education provider with price action and SMC courses.',
+  },
   {
     title: 'I Cred Technologys',
     slug: 'icred-technologys',
@@ -237,42 +289,6 @@ export const portfolio = [
     metaTitle: 'ExamsDaily case study',
     metaDescription:
       'Case study: competitive exam preparation platform for ExamsDaily with courses, mocks, and test series.',
-  },
-  {
-    title: 'RBS Silver Jewellery',
-    slug: 'rbs-silver-jewellery',
-    client: 'RBS Silver Jewellery',
-    industry: 'MSME',
-    summary:
-      'Digital storefront for a Ramanathapuram silver and spiritual jewellery brand covering collections, products, and savings plans.\n\nLive site: https://rbssilver.in',
-    challenges:
-      'The jeweller needed an elegant online catalogue that builds trust around purity, showcases silver and GP collections, and supports local customer discovery.',
-    solution:
-      'Built a brand website with featured pieces, collections, product browsing, about story, and clear positioning for silver ornaments, spiritual malas, and gold-plated silver jewellery.',
-    results:
-      'Customers can explore collections and understand the brand’s five-year local trust story online. Live at https://rbssilver.in.',
-    tags: ['ecommerce', 'jewellery', 'msme'],
-    metaTitle: 'RBS Silver Jewellery case study',
-    metaDescription:
-      'Case study: silver jewellery website and collections experience for RBS Silver Jewellery, Ramanathapuram.',
-  },
-  {
-    title: 'TheEng Student Portal',
-    slug: 'theeng-student-portal',
-    client: 'TheEng',
-    industry: 'Education',
-    summary:
-      'Learning platform for students and teachers with courses, tests, quizzes, and educator tracks such as TET/TRB.\n\nLive site: https://theeng.in',
-    challenges:
-      'TheEng needed a structured student portal where learners practice by class/subject while teachers follow TET/TRB-focused learning tracks.',
-    solution:
-      'Delivered a courses–tests–quizzes portal with student workspaces, teacher tracks, login, and measurable practice flows for school and educator preparation.',
-    results:
-      'Students and teachers can enrol, practise, and track learning in one portal. Live at https://theeng.in.',
-    tags: ['lms', 'education', 'saas'],
-    metaTitle: 'TheEng Student Portal case study',
-    metaDescription:
-      'Case study: student and TET/TRB learning portal for TheEng with courses, tests, and quizzes.',
   },
   {
     title: 'NGPM & SMPM Trust',

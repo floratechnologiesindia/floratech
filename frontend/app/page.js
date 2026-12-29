@@ -76,6 +76,16 @@ export default async function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
+            <h2>Our own products</h2>
+            <p>Software we build and run ourselves, ready to use without a custom project.</p>
+          </div>
+          <ProductGallery items={products} />
+        </div>
+      </section>
+
+      <section className="section section-ruled">
+        <div className="wrap">
+          <div className="section-head">
             <h2>Work you can visit</h2>
             <p>Read how each project came together, or open the site and judge for yourself.</p>
           </div>
@@ -95,16 +105,6 @@ export default async function HomePage() {
       </section>
 
       <section className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>Our own products</h2>
-            <p>Software we build and run ourselves, ready to use without a custom project.</p>
-          </div>
-          <ProductGallery items={products} />
-        </div>
-      </section>
-
-      <section className="section section-ruled">
         <div className="wrap split">
           <div className="section-head">
             <h2>Who we help</h2>

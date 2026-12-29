@@ -7,17 +7,21 @@ function stripLiveLink(text) {
 
 /** Screenshots of the clients' home pages, in public/images/work. They stand in for the CMS image. */
 const SCREENSHOTS = new Set([
-  'rbs-silver-jewellery',
+  'harini-air-cool-zone',
+  'dinesh-associates',
+  'option-bigboss',
   'karthikeyan-ramanujam-portfolio',
   'examsdaily',
   'icred-technologys',
   'engleash-academy-lms',
   'ngpm-smpm-trust',
-  'theeng-student-portal',
 ]);
 
 /** Sites that were not publicly viewable when last checked (23 Dec 2026). Remove a slug once its site is back. */
 const OFFLINE = new Set(['nutrifreaks-crm']);
+
+/** Projects taken off the site. Hidden even while the CMS still lists them; next.config.mjs redirects their pages. */
+export const RETIRED = new Set(['rbs-silver-jewellery', 'theeng-student-portal']);
 
 /** Split the live URL out of the prose so pages can show it as a proper link. */
 export function presentCase(item) {

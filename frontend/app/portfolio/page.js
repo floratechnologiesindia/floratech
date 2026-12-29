@@ -12,7 +12,7 @@ export const metadata = buildDetailMetadata({
   path: '/portfolio',
   title: 'Our Work: Websites and Learning Platforms',
   description:
-    'Client projects by Flora Technologies: business websites, an online jewellery catalogue, exam and language learning platforms, and a research portfolio.',
+    'Client projects by Flora Technologies: business websites, a product catalogue, exam and language learning platforms, and a research portfolio.',
 });
 
 export default async function PortfolioPage() {

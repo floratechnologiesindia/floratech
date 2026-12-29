@@ -1600,9 +1600,16 @@ circle.stage-leaf {
   margin-top: auto;
 }
 
-/* A card grows when it scrolls into view. Without JavaScript or with motion off it is simply there. */
+/*
+ * A card's tree grows when it scrolls into view. The card and its text are never hidden, so a visitor
+ * who jumps here or sees only its edge does not meet a blank space.
+ */
 .plan.is-waiting {
-  opacity: 0;
+  transform: translateY(2.5rem);
+}
+
+.plan.is-waiting li::before {
+  transform: scale(0);
 }
 
 .plan.is-waiting .tree-line,
@@ -1625,8 +1632,8 @@ circle.stage-leaf {
   animation: plan-bud 0.5s calc(var(--i) * 0.4s + 0.8s) cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
 }
 
-.plan.is-growing li {
-  animation: plan-item 0.45s calc(var(--i) * 0.14s + var(--n) * 0.1s + 0.45s) ease-out backwards;
+.plan.is-growing li::before {
+  animation: plan-bud 0.45s calc(var(--i) * 0.14s + var(--n) * 0.1s + 0.45s) ease-out backwards;
 }
 
 .plan.is-growing .plan-butterfly {
@@ -1648,15 +1655,7 @@ circle.stage-leaf {
 
 @keyframes plan-rise {
   from {
-    opacity: 0;
     transform: translateY(2.5rem);
-  }
-}
-
-@keyframes plan-item {
-  from {
-    opacity: 0;
-    transform: translateX(-0.75rem);
   }
 }
 

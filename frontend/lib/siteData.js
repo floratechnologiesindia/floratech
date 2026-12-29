@@ -312,21 +312,24 @@ export const blogPosts = [
 export const pricingPackages = [
   {
     name: 'Starter',
-    price: '₹45,000',
     fit: 'For a business that needs a professional website.',
     items: ['Business website', 'Core pages', 'Contact form integration', 'Hosting guidance'],
   },
   {
     name: 'Growth',
-    price: '₹95,000',
     fit: 'For a business that wants its website to bring in enquiries.',
     items: ['Website with SEO', 'CRM integration', 'Marketing setup', 'Analytics'],
   },
   {
     name: 'Advanced',
-    price: '₹1,90,000',
-    fit: 'For a business ready to automate its day-to-day work.',
+    fit: 'For a business ready to automate its daily work.',
     items: ['Workflow automation', 'AI chatbot', 'SaaS module', 'Conversion optimisation'],
+  },
+  {
+    name: 'Custom',
+    fit: 'For a project that does not match the other plans.',
+    items: ['Only the features you choose', 'Website, software and AI', 'Links to tools you already use', 'Timeline agreed with you'],
+    cta: 'Ask for a custom plan',
   },
 ];
 

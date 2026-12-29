@@ -87,7 +87,7 @@ export const industries = [
       'Local and national search visibility',
     ],
     services: ['static-dynamic-websites', 'ecommerce-development', 'digital-marketing-seo'],
-    work: ['harini-air-cool-zone', 'dinesh-associates', 'icred-technologys', 'nutrifreaks-crm'],
+    work: ['harini-air-cool-zone', 'dinesh-associates', 'icred-technologys'],
   },
   {
     title: 'Startups',
@@ -217,24 +217,6 @@ export const portfolio = [
     metaTitle: 'I Cred Technologys case study',
     metaDescription:
       'Case study: electronics home fittings website and product catalogue for I Cred Technologys in Erode, Tamil Nadu.',
-  },
-  {
-    title: 'NutriFreaks',
-    slug: 'nutrifreaks-crm',
-    client: 'NutriFreaks',
-    industry: 'Health & Nutrition',
-    summary:
-      'Digital presence for customized meal plans delivered to the doorstep, with consultation booking and nutrition-focused content.\n\nLive site: https://nutrifreaks.com',
-    challenges:
-      'NutriFreaks needed a trustworthy wellness brand site that explains personalized meal plans, dietician follow-ups, and subscription flexibility while converting visitors into consultations.',
-    solution:
-      'Delivered a conversion-oriented website with meal-plan storytelling, free consultation CTAs, education content (facts & myths), and clear journeys for personalized nutrition onboarding.',
-    results:
-      'Prospects can explore plans, book consultations, and understand the NutriFreaks difference online. Live at https://nutrifreaks.com.',
-    tags: ['website', 'nutrition', 'crm'],
-    metaTitle: 'NutriFreaks case study',
-    metaDescription:
-      'Case study: personalized meal-plan and nutrition website for NutriFreaks.',
   },
   {
     title: 'EngLeash Academy',

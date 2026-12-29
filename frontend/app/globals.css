@@ -427,7 +427,7 @@ a {
   grid-column: 1 / -1;
 }
 
-.work-gallery a::after {
+.work-caption a::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -484,6 +484,14 @@ a {
 
 .work-gallery p {
   margin-top: 0.4rem;
+}
+
+/* Above the title link that is stretched over the card. */
+.visit-link {
+  position: relative;
+  z-index: 1;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
 }
 
 /* Services and audiences */

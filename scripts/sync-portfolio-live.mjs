@@ -47,25 +47,6 @@ const items = [
       'Case study: electronics home fittings website and product catalogue for I Cred Technologys in Erode, Tamil Nadu.',
   },
   {
-    title: 'NutriFreaks',
-    slug: 'nutrifreaks-crm',
-    client: 'NutriFreaks',
-    industry: 'Health & Nutrition',
-    localImage: 'frontend/public/images/flora/portfolio-nutrition.jpg',
-    imageAlt: 'NutriFreaks personalized meal plans and nutrition website',
-    summary:
-      'Digital presence for customized meal plans delivered to the doorstep, with consultation booking and nutrition-focused content.\n\nLive site: https://nutrifreaks.com',
-    challenges:
-      'NutriFreaks needed a trustworthy wellness brand site that explains personalized meal plans, dietician follow-ups, and subscription flexibility while converting visitors into consultations.',
-    solution:
-      'Delivered a conversion-oriented website with meal-plan storytelling, free consultation CTAs, education content (facts & myths), and clear journeys for personalized nutrition onboarding.',
-    results:
-      'Prospects can explore plans, book consultations, and understand the NutriFreaks difference online. Live at https://nutrifreaks.com.',
-    tags: ['website', 'nutrition', 'crm'],
-    metaTitle: 'NutriFreaks | Flora Technologies Portfolio',
-    metaDescription: 'Case study: personalized meal-plan and nutrition website for NutriFreaks.',
-  },
-  {
     title: 'EngLeash Academy',
     slug: 'engleash-academy-lms',
     client: 'EngLeash Academy',

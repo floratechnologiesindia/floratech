@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import VisitLink from './VisitLink';
 
 /** Flora's own products, each with its home page. Shares the look of WorkGallery. */
 export default function ProductGallery({ items, headingLevel: Heading = 'h3' }) {
@@ -17,6 +18,7 @@ export default function ProductGallery({ items, headingLevel: Heading = 'h3' }) 
             <span>{item.kind}</span>
           </div>
           <p>{item.summary}</p>
+          <VisitLink url={item.url} host={item.host} className="button button-outline visit-link" />
         </li>
       ))}
     </ul>

@@ -30,7 +30,7 @@ export const serviceContent = {
         a: 'Our Starter package is ₹45,000 and covers a business website with core pages, a contact form and hosting guidance. The Growth package, at ₹95,000, adds SEO, CRM integration and analytics.',
       },
     ],
-    work: ['harini-air-cool-zone', 'dinesh-associates', 'option-bigboss', 'icred-technologys', 'nutrifreaks-crm', 'ngpm-smpm-trust'],
+    work: ['harini-air-cool-zone', 'dinesh-associates', 'option-bigboss', 'icred-technologys', 'ngpm-smpm-trust'],
   },
   'ecommerce-development': {
     // [text seeded into the CMS, wording to show instead]

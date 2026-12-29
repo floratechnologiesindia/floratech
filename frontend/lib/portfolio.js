@@ -17,16 +17,13 @@ const SCREENSHOTS = new Set([
   'ngpm-smpm-trust',
 ]);
 
-/** Sites that were not publicly viewable when last checked (23 Dec 2026). Remove a slug once its site is back. */
-const OFFLINE = new Set(['nutrifreaks-crm']);
-
 /** Projects taken off the site. Hidden even while the CMS still lists them; next.config.mjs redirects their pages. */
-export const RETIRED = new Set(['rbs-silver-jewellery', 'theeng-student-portal']);
+export const RETIRED = new Set(['rbs-silver-jewellery', 'theeng-student-portal', 'nutrifreaks-crm']);
 
 /** Split the live URL out of the prose so pages can show it as a proper link. */
 export function presentCase(item) {
   const match = [item.summary, item.result].join('\n').match(new RegExp(LIVE_LINK.source, 'i'));
-  const liveUrl = match && !OFFLINE.has(item.slug) ? match[1] : '';
+  const liveUrl = match ? match[1] : '';
   return {
     ...item,
     summary: stripLiveLink(item.summary),

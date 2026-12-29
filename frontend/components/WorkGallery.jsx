@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { sectorLabel } from '../lib/portfolio';
+import VisitLink from './VisitLink';
 
 /** Client projects with a screenshot of the finished site. Takes items from presentCase(). */
 export default function WorkGallery({ items, headingLevel: Heading = 'h3' }) {
@@ -18,6 +19,9 @@ export default function WorkGallery({ items, headingLevel: Heading = 'h3' }) {
             <span>{sectorLabel(item.industry)}</span>
           </div>
           <p>{item.summary}</p>
+          {item.liveUrl && (
+            <VisitLink url={item.liveUrl} host={item.liveHost} className="button button-outline visit-link" />
+          )}
         </li>
       ))}
     </ul>

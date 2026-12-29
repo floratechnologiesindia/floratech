@@ -5,6 +5,7 @@ import CtaBand from '../components/CtaBand';
 import FaqList from '../components/FaqList';
 import GrowingSteps from '../components/GrowingSteps';
 import LivingTree from '../components/LivingTree';
+import PricingCards from '../components/PricingCards';
 import ProjectPlanner from '../components/ProjectPlanner';
 import ServiceList from '../components/ServiceList';
 import VisitLink from '../components/VisitLink';
@@ -208,22 +209,7 @@ export default async function HomePage() {
             <h2>Pricing</h2>
             <p>Choose the plan closest to your project, or ask for a custom one. We quote for each project after a free consultation.</p>
           </div>
-          <div className="pricing">
-            {pricingPackages.map((p) => (
-              <article key={p.name}>
-                <h3>{p.name}</h3>
-                <p className="fit">{p.fit}</p>
-                <ul>
-                  {p.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <Link href="/contact" className="button button-outline">
-                  {p.cta || `Ask about ${p.name}`}
-                </Link>
-              </article>
-            ))}
-          </div>
+          <PricingCards plans={pricingPackages} />
         </div>
       </section>
 

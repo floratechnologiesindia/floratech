@@ -1436,18 +1436,18 @@ circle.stage-leaf {
       view-timeline: --step;
     }
 
-    .stage .tree-line,
-    .stage-leaf {
+    .growing-steps .tree-line,
+    .growing-steps .stage-leaf {
       animation: stage-grow linear both;
       animation-timeline: --step;
       animation-range: entry calc(25% + var(--s) * 0.045%) entry calc(26% + (var(--s) + var(--l)) * 0.045%);
     }
 
-    .stage-leaf {
+    .growing-steps .stage-leaf {
       animation-range: entry 60% entry 85%;
     }
 
-    circle.stage-leaf {
+    .growing-steps circle.stage-leaf {
       animation-range: entry 92% entry 100%;
     }
   }
@@ -1477,21 +1477,84 @@ circle.stage-leaf {
 .pricing {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  gap: 1.25rem;
 }
 
-.pricing article {
+.plan {
+  --plan-sky: #e3eee1;
+  --plan-line: var(--line);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   background: var(--paper);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s, border-color 0.3s;
+}
+
+.plan:nth-child(2) {
+  --plan-sky: #cfe3cb;
+}
+
+.plan:nth-child(3) {
+  --plan-sky: var(--leaf);
+}
+
+/* The made-to-order plan is the one that differs in kind, so it alone is dark. */
+.plan-custom {
+  --plan-sky: linear-gradient(#0f2a1f, #24523b);
+  --plan-line: rgba(255, 255, 255, 0.18);
+  border-color: var(--forest);
+  background: var(--forest);
+  color: #fff;
+}
+
+.plan-art {
+  padding: 1.5rem 1.5rem 0;
+  background: var(--plan-sky);
+}
+
+.plan .stage {
+  width: min(100%, 13rem);
+  margin: 0 auto;
+  overflow: hidden;
+  transform-origin: 50% 100%;
+}
+
+.plan .stage-ground {
+  stroke: none;
+}
+
+.plan .stage-leaf {
+  fill: var(--accent);
+}
+
+.plan-custom .tree-line {
+  stroke: var(--leaf);
+}
+
+.plan-custom .stage-leaf {
+  fill: var(--leaf);
+}
+
+.plan-custom .tree-route {
+  stroke-width: 22;
+}
+
+.plan-butterfly {
+  fill: #f3c969;
+}
+
+.plan-body {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(1.5rem, 2.4vw, 2.25rem);
+  padding: clamp(1.25rem, 2vw, 1.75rem);
 }
 
-.pricing h3 {
-  margin-bottom: 0.75rem;
+.plan h3 {
+  margin-bottom: 0.6rem;
   font-size: 1.9rem;
   line-height: 1.1;
 }
@@ -1500,16 +1563,142 @@ circle.stage-leaf {
   color: var(--muted);
 }
 
-.pricing ul {
-  width: 100%;
-  margin: 1.5rem 0 2rem;
+.plan-custom .fit {
+  color: #d5e4d6;
 }
 
-.pricing .button {
+.plan ul {
+  width: 100%;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.plan li {
+  position: relative;
+  padding: 0.65rem 0 0.65rem 1.75rem;
+  border-top: 1px solid var(--plan-line);
+}
+
+/* A leaf for each feature. */
+.plan li::before {
+  content: '';
+  position: absolute;
+  top: 1.1rem;
+  left: 0.15rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0 100% 0 100%;
+  background: var(--accent);
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition-delay: calc(var(--n) * 60ms);
+}
+
+.plan-custom li::before {
+  background: #f3c969;
+}
+
+.plan .button {
   margin-top: auto;
 }
 
-.pricing li,
+/* A card grows when it scrolls into view. Without JavaScript or with motion off it is simply there. */
+.plan.is-waiting {
+  opacity: 0;
+}
+
+.plan.is-waiting .tree-line,
+.plan.is-waiting .stage-leaf,
+.plan.is-waiting .plan-butterfly {
+  opacity: 0;
+}
+
+.plan.is-growing {
+  animation: plan-rise 0.7s calc(var(--i) * 0.14s) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.plan.is-growing .tree-line {
+  animation: tree-grow calc(var(--l) * 1ms) calc(var(--s) * 1ms + var(--i) * 0.14s + 0.25s) linear backwards;
+}
+
+.plan.is-growing .stage-leaf {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: plan-bud 0.5s calc(var(--i) * 0.4s + 0.8s) cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+.plan.is-growing li {
+  animation: plan-item 0.45s calc(var(--i) * 0.14s + var(--n) * 0.1s + 0.45s) ease-out backwards;
+}
+
+.plan.is-growing .plan-butterfly {
+  animation: plan-land 1.3s 2.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.plan.is-waiting .tree-route :is(path, circle) {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.plan.is-growing .tree-route path {
+  transition-delay: calc(2s + var(--n) * 0.18s);
+}
+
+.plan.is-growing .tree-route circle {
+  transition-delay: calc(2.5s + var(--n) * 0.18s);
+}
+
+@keyframes plan-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+@keyframes plan-item {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+}
+
+@keyframes plan-bud {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes plan-land {
+  from {
+    opacity: 0;
+    transform: translate(420px, -260px) rotate(35deg);
+  }
+}
+
+@keyframes plan-sway {
+  25% {
+    transform: skewX(-2.5deg);
+  }
+  70% {
+    transform: skewX(2deg);
+  }
+}
+
+@media (hover: hover) {
+  .plan:hover {
+    border-color: var(--accent);
+    box-shadow: 0 1.25rem 2.5rem rgba(22, 57, 42, 0.18);
+    transform: translateY(-0.5rem);
+  }
+
+  .plan:hover .stage {
+    animation: plan-sway 1.6s ease-in-out;
+  }
+
+  .plan:hover li::before {
+    transform: rotate(90deg);
+  }
+}
+
 .facts li {
   padding-block: 0.65rem;
   border-top: 1px solid var(--line);

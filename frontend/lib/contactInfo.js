@@ -1,8 +1,8 @@
 /** Public contact details shown on the site and used in structured data / WhatsApp. */
 export const CONTACT_EMAIL = 'floratechnologiesindia@gmail.com';
-export const CONTACT_PHONE_DISPLAY = '+91 81487 22987';
+export const CONTACT_PHONE_DISPLAY = '+91 77082 91230';
 /** Digits only with country code (no +) for wa.me / tel links */
-export const CONTACT_PHONE_E164 = '918148722987';
+export const CONTACT_PHONE_E164 = '917708291230';
 
 export const contactMailto = `mailto:${CONTACT_EMAIL}`;
 export const contactTelHref = `tel:+${CONTACT_PHONE_E164}`;

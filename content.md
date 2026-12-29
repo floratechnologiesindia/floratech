@@ -187,7 +187,7 @@ Each project includes:
 
 **Contact Options:**
 - Email: floratechnologiesindia@gmail.com  
-- Phone / WhatsApp: +91 81487 22987  
+- Phone / WhatsApp: +91 77082 91230  
 - Consultation Booking  
 
 

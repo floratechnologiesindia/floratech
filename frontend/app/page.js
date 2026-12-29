@@ -30,7 +30,7 @@ const steps = [
 const faqs = [
   {
     q: 'How much does a website cost?',
-    a: 'Our Starter package is ₹45,000 for a business website with core pages, a contact form and hosting guidance. Growth, at ₹95,000, adds SEO, CRM integration and analytics. Larger platforms are quoted after a free consultation.',
+    a: 'It depends on the pages and features you need. The Starter plan covers a business website with core pages, a contact form and hosting guidance, and Growth adds SEO, CRM integration and analytics. If neither fits, we can put together a custom plan. You get a quote after a free consultation, before any work begins.',
   },
   {
     q: 'Can I update the website myself?',
@@ -143,13 +143,12 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <h2>Pricing</h2>
-            <p>Three packages cover most projects. If yours is different, we will quote for it after a free consultation.</p>
+            <p>Choose the plan closest to your project, or ask for a custom one. We quote for each project after a free consultation.</p>
           </div>
           <div className="pricing">
             {pricingPackages.map((p) => (
               <article key={p.name}>
                 <h3>{p.name}</h3>
-                <p className="price">{p.price}</p>
                 <p className="fit">{p.fit}</p>
                 <ul>
                   {p.items.map((item) => (
@@ -157,7 +156,7 @@ export default async function HomePage() {
                   ))}
                 </ul>
                 <Link href="/contact" className="button button-outline">
-                  Ask about {p.name}
+                  {p.cta || `Ask about ${p.name}`}
                 </Link>
               </article>
             ))}

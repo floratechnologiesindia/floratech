@@ -168,6 +168,10 @@ Each project includes:
 - Full Automation  
 - AI + Marketing + SaaS  
 
+## Custom Plan
+- Only the features the client chooses  
+- Quoted after a free consultation  
+
 ---
 
 # 📞 CONTACT

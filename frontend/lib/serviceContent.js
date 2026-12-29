@@ -14,7 +14,7 @@ export const serviceContent = {
     navLabel: 'Website development',
     metaTitle: 'Website development for small businesses in India',
     metaDescription:
-      'Fast, mobile-friendly business websites with SEO built in and content you can edit yourself. Packages start at ₹45,000. Book a free consultation.',
+      'Fast, mobile-friendly business websites with SEO built in and content you can edit yourself. Book a free consultation.',
     body: [
       'A good business website answers three questions quickly: what you do, whether you can be trusted, and how to get in touch. We plan the pages around those questions before we design anything.',
       'You get a site that works well on a phone, loads quickly and has the search basics in place from the first day. If you want to update text, products or news yourself, we set up an admin panel for it.',
@@ -27,7 +27,7 @@ export const serviceContent = {
       },
       {
         q: 'How much does a business website cost?',
-        a: 'Our Starter package is ₹45,000 and covers a business website with core pages, a contact form and hosting guidance. The Growth package, at ₹95,000, adds SEO, CRM integration and analytics.',
+        a: 'It depends on the pages and features you need. The Starter plan covers a business website with core pages, a contact form and hosting guidance, and Growth adds SEO, CRM integration and analytics. We can also put together a custom plan. You get a quote after a free consultation.',
       },
     ],
     work: ['harini-air-cool-zone', 'dinesh-associates', 'option-bigboss', 'icred-technologys', 'ngpm-smpm-trust'],

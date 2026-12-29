@@ -3,6 +3,7 @@ import {
   portfolio as fallbackPortfolio,
   blogPosts as fallbackBlogPosts,
 } from './siteData';
+import { RETIRED } from './portfolio';
 import { refineService } from './serviceContent';
 
 export const REVALIDATE_SECONDS = 60;
@@ -121,12 +122,15 @@ export async function getServiceBySlug(slug) {
 export async function getPortfolioList() {
   const data = await fetchFromApi('/api/portfolio');
   if (Array.isArray(data) && data.length > 0) {
-    return data.map(mapPortfolioItem);
+    const slugs = new Set(data.map((item) => item.slug));
+    const missing = fallbackPortfolio.filter((p) => p.showWithoutCms && !slugs.has(p.slug));
+    return [...missing, ...data].filter((item) => !RETIRED.has(item.slug)).map(mapPortfolioItem);
   }
   return fallbackPortfolio.map((p) => mapPortfolioItem(p));
 }
 
 export async function getPortfolioBySlug(slug) {
+  if (RETIRED.has(slug)) return null;
   const data = await fetchFromApi(`/api/portfolio/${encodeURIComponent(slug)}`);
   if (data && data.slug) return mapPortfolioItem(data);
   const local = fallbackPortfolio.find((x) => x.slug === slug);

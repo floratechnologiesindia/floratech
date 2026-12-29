@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import CtaBand from '../../components/CtaBand';
 import PageHeader from '../../components/PageHeader';
-import { getBlogPosts, REVALIDATE_SECONDS } from '../../lib/api';
+import { getBlogPosts } from '../../lib/api';
 import { formatDate } from '../../lib/formatDate';
 import { buildDetailMetadata } from '../../lib/seo';
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 60;
 
 export const metadata = buildDetailMetadata({
   path: '/blog',

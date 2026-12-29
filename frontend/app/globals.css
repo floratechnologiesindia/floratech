@@ -194,6 +194,7 @@ a {
 
 /* Header */
 .site-header {
+  view-transition-name: site-header;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -283,23 +284,184 @@ a {
   color: #d5e4d6;
 }
 
-/* The logo's tree, standing on the bottom edge of the hero. */
-.hero-tree {
-  aspect-ratio: 50 / 47.66;
+/*
+ * The logo's tree, standing on the bottom edge of the hero. The lines are drawn thicker than the logo's
+ * and masked with it, so the grown tree is the exact logo.
+ */
+.living-tree {
+  --gold: #f3c969;
+  align-self: end;
   margin-top: 3rem;
-  background: var(--leaf);
-  mask: url('/flora-logo-only.svg') bottom / contain no-repeat;
-  -webkit-mask: url('/flora-logo-only.svg') bottom / contain no-repeat;
-  animation: grow 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@keyframes grow {
+.tree-lean {
+  position: relative;
+  aspect-ratio: 1500 / 1430;
+  container-type: inline-size;
+  transform: skewX(calc(var(--lean, 0) * 1deg));
+  transform-origin: bottom;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tree-art {
+  position: absolute;
+  inset: 0;
+  mask: url('/flora-logo-only.svg') center / 100% 100% no-repeat;
+  -webkit-mask: url('/flora-logo-only.svg') center / 100% 100% no-repeat;
+}
+
+.tree-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tree-line,
+.tree-route {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tree-line {
+  stroke: var(--leaf);
+  stroke-width: 44;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: var(--end);
+}
+
+.tree-art .tree-line {
+  animation: tree-grow calc(var(--l) * 1.3ms) calc(var(--s) * 1.3ms) linear backwards;
+}
+
+.tree-dot {
+  fill: var(--leaf);
+  animation: tree-appear 0.4s 2.1s backwards;
+}
+
+/* A round line cap would show as a dot before the line starts, hence the fade. */
+@keyframes tree-grow {
   from {
-    clip-path: inset(100% 0 0 0);
+    stroke-dashoffset: 1;
+    opacity: 0;
   }
+  5% {
+    opacity: 1;
+  }
+}
+
+@keyframes tree-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The route from the root to one tip, lit over the grown tree. */
+.tree-route {
+  stroke: #fff;
+  stroke-width: 34;
+}
+
+.tree-route path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 0.3s ease-in, opacity 0.3s;
+}
+
+.tree-route circle {
+  stroke: var(--gold, #f3c969);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.tree-route.is-lit path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.3, 0.6, 0.3, 1), opacity 0.05s;
+}
+
+.tree-route.is-lit circle {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+
+.tree-butterfly {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(calc(var(--dx) / 1500 * 100cqw), calc(var(--dy) / 1500 * 100cqw));
+  transition: transform 1.1s cubic-bezier(0.45, 0.05, 0.3, 1);
+  animation: tree-appear 0.6s 2.1s backwards;
+}
+
+.tree-butterfly path {
+  fill: var(--gold);
+  transform-box: fill-box;
+  transform-origin: 75% 60%;
+}
+
+.tree-butterfly .is-flying {
+  animation: flutter 0.22s 5 alternate ease-in-out;
+}
+
+@keyframes flutter {
   to {
-    clip-path: inset(0);
+    transform: rotate(8deg) scaleX(0.35);
   }
+}
+
+.tree-tip {
+  position: absolute;
+}
+
+.tree-tip.is-lit {
+  z-index: 1;
+}
+
+.tree-tip a {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tree-tip span {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  padding: 0.45rem 0.8rem;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--forest);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tree-tip.is-lit span {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+
+.tip-start span {
+  left: 0;
+}
+
+.tip-middle span {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tip-end span {
+  right: 0;
+}
+
+.tree-hint {
+  display: none;
 }
 
 .hero :focus-visible,
@@ -427,7 +589,7 @@ a {
   grid-column: 1 / -1;
 }
 
-.work-gallery a::after {
+.work-caption a::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -484,6 +646,564 @@ a {
 
 .work-gallery p {
   margin-top: 0.4rem;
+}
+
+/* Above the title link that is stretched over the card. */
+.visit-link {
+  position: relative;
+  z-index: 1;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* Page changes: only a project's screenshot moves, from the card to the top of its page. */
+.work-shot {
+  overflow: hidden;
+}
+
+.work-gallery .work-shot img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.work-gallery li:hover .work-shot img {
+  transform: scale(1.04);
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.shot) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+}
+
+/* Product showcase */
+.kicker {
+  color: var(--muted);
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.showcase h3,
+.day-intro h3 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+
+.showcase > :first-child > p {
+  max-width: 34rem;
+  color: var(--muted);
+}
+
+.showcase .actions,
+.day-intro .actions {
+  margin-top: 2rem;
+}
+
+.showcase .visit-link,
+.day-intro .visit-link {
+  margin-top: 0;
+}
+
+.phone {
+  overflow: hidden;
+  border: 9px solid var(--ink);
+  border-radius: 2.4rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.phone-chat {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  width: min(100%, 23rem);
+  height: 37rem;
+}
+
+.phone-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.phone-bar small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.phone-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: var(--forest);
+}
+
+.phone-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 0;
+  padding: 1.1rem;
+  overflow-y: auto;
+  background: var(--tint);
+}
+
+.phone-log:focus-visible {
+  outline-offset: -4px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  background: #fff;
+  line-height: 1.45;
+  animation: bubble-in 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards;
+}
+
+.bubble-them {
+  border-bottom-left-radius: 4px;
+}
+
+.bubble-me {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.bubble-note {
+  align-self: center;
+  padding: 0.1rem 0.5rem;
+  background: none;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.bubble-summary {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.bubble-typing {
+  display: flex;
+  gap: 0.3rem;
+  padding-block: 0.95rem;
+}
+
+.bubble-typing i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typing 0.9s infinite alternate ease-in-out;
+}
+
+.bubble-typing i:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+
+.bubble-typing i:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.95);
+  }
+}
+
+@keyframes typing {
+  to {
+    opacity: 0.25;
+    transform: translateY(-0.2rem);
+  }
+}
+
+.phone-replies {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  min-height: 9rem;
+  padding: 0.75rem 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.phone-replies p {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.phone-replies button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 1.4rem;
+  background: none;
+  color: var(--accent);
+  font: 600 1rem/1.3 var(--body);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.phone-replies button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* A day with Classbo: the sky follows the hour in view. */
+.day {
+  --sky: #fdf0d9;
+  --day-ink: var(--ink);
+  --day-muted: var(--muted);
+  --sun: #f3b04c;
+  position: relative;
+  padding-block: var(--section);
+  background: var(--sky);
+  color: var(--day-ink);
+  transition: background-color 0.9s, color 0.9s;
+}
+
+.day[data-hour='1'] {
+  --sky: #dff0f7;
+  --sun: #fbd35f;
+}
+
+.day[data-hour='2'] {
+  --sky: #fbdfc2;
+  --sun: #ee8b4a;
+}
+
+.day[data-hour='3'] {
+  --sky: #0f2430;
+  --day-ink: #fff;
+  --day-muted: #cfdde3;
+  --sun: #e9eef0;
+}
+
+.day > .wrap {
+  position: relative;
+}
+
+.day-sky {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.day-sun {
+  position: sticky;
+  top: 18vh;
+  display: block;
+  width: clamp(5rem, 12vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  opacity: 0.75;
+  transform: translate(48vw, 30vh);
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.9s;
+}
+
+.day[data-hour='1'] .day-sun {
+  transform: translate(62vw, 0);
+}
+
+.day[data-hour='2'] .day-sun {
+  transform: translate(82vw, 32vh);
+}
+
+.day[data-hour='3'] .day-sun {
+  transform: translate(50vw, 2vh) scale(0.6);
+}
+
+.day-intro {
+  max-width: 36rem;
+  margin-bottom: 3rem;
+}
+
+.day .kicker,
+.day-intro p,
+.day-hour p,
+.day-note {
+  color: var(--day-muted);
+  transition: color 0.9s;
+}
+
+.day[data-hour='3'] .button-outline {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.day[data-hour='3'] .button-outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.day-hour :is(h3, h4) {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+
+.day-phone {
+  position: relative;
+  width: 17.5rem;
+  aspect-ratio: 424 / 880;
+}
+
+.day-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.day-notice {
+  position: absolute;
+  inset: 4.2rem 0.6rem auto;
+  display: grid;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.75rem rgba(15, 36, 48, 0.35);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.day-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2.5rem 1.25rem 1.5rem;
+  background: var(--tint);
+  font-size: 0.95rem;
+}
+
+.day-card h5 {
+  margin: 0.5rem 0 1.5rem;
+  font: 700 1.3rem/1.3 var(--body);
+}
+
+.day-card :is(li, dl > div) {
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.day-card dt {
+  color: var(--muted);
+}
+
+.day-card dd {
+  font-weight: 600;
+}
+
+.day-card .is-right {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.day-score {
+  margin-top: auto;
+}
+
+.day-score b {
+  display: block;
+  font-size: 1.9rem;
+  color: var(--accent);
+}
+
+.day-note {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 961px) {
+  /* The four phones share one cell, so they stay put while the hours beside them scroll. */
+  .day-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .day-step {
+    display: contents;
+  }
+
+  .day-hour {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 62vh;
+    padding-left: 2rem;
+    border-left: 2px solid color-mix(in srgb, var(--day-ink) 18%, transparent);
+    transition: border-color 0.5s;
+  }
+
+  /* Leaves room for the phone to stay put through the last hour. */
+  .day-step:last-child .day-hour {
+    min-height: max(62vh, 38rem);
+  }
+
+  .day-hour.is-now {
+    border-color: var(--day-ink);
+  }
+
+  .day-hour p {
+    max-width: 30rem;
+  }
+
+  .day-phone {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    position: sticky;
+    top: max(6rem, calc(50vh - 16rem));
+    align-self: start;
+    justify-self: center;
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.5s, transform 0.6s;
+  }
+
+  .day-phone.is-now {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Grow your project */
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.planner fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.planner legend {
+  margin-bottom: 1rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.planner-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.planner-options label {
+  position: relative;
+  cursor: pointer;
+}
+
+.planner-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.planner-options span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 1.4rem;
+  line-height: 1.3;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.planner-options label:hover span {
+  border-color: #fff;
+}
+
+.planner-options input:checked + span {
+  border-color: #fff;
+  background: #fff;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.planner-options input:checked + span::before {
+  content: '\2713';
+  margin-right: 0.5rem;
+}
+
+.planner-options input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.planner-tree svg {
+  display: block;
+  width: 100%;
+}
+
+.planner-tree .tree-line {
+  stroke: #2f5a45;
+  stroke-width: 18;
+}
+
+.planner-tree .tree-route {
+  stroke: var(--leaf);
+  stroke-width: 20;
+}
+
+.planner-result {
+  min-height: 15rem;
+}
+
+.planner-result h3 {
+  margin-block: 0.25rem 0.75rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+
+.planner-result .actions {
+  margin-top: 1.5rem;
 }
 
 /* Services and audiences */
@@ -681,6 +1401,68 @@ a {
   counter-increment: step;
 }
 
+/* From seed to tree. The drawings are complete by default; scrolling only plays their growth. */
+.stage {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.stage .tree-line {
+  stroke: var(--accent);
+  stroke-width: 20;
+}
+
+.stage-ground {
+  stroke: var(--leaf);
+  stroke-width: 10;
+}
+
+.stage-seed {
+  fill: #8a5a2b;
+}
+
+.stage-leaf {
+  fill: var(--leaf);
+}
+
+circle.stage-leaf {
+  fill: var(--accent);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .growing-steps li {
+      view-timeline: --step;
+    }
+
+    .stage .tree-line,
+    .stage-leaf {
+      animation: stage-grow linear both;
+      animation-timeline: --step;
+      animation-range: entry calc(25% + var(--s) * 0.045%) entry calc(26% + (var(--s) + var(--l)) * 0.045%);
+    }
+
+    .stage-leaf {
+      animation-range: entry 60% entry 85%;
+    }
+
+    circle.stage-leaf {
+      animation-range: entry 92% entry 100%;
+    }
+  }
+}
+
+@keyframes stage-grow {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+}
+
 .steps h3::before {
   content: counter(step) '. ';
   color: var(--accent);
@@ -694,28 +1476,24 @@ a {
 /* Pricing */
 .pricing {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--paper);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
   border: 1px solid var(--line);
 }
 
 .pricing article {
+  background: var(--paper);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
 }
 
-.pricing article + article {
-  border-left: 1px solid var(--line);
-}
-
-.price {
-  margin: 0.75rem 0 1rem;
-  font-size: 2.4rem;
-  font-weight: 500;
+.pricing h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.9rem;
   line-height: 1.1;
-  letter-spacing: -0.02em;
 }
 
 .fit {
@@ -1191,13 +1969,52 @@ a {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-@media (min-width: 1200px) {
-  .hero-tree {
-    width: 118%;
+@media (max-width: 1100px) {
+  .pricing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 960px) {
+  /* The hours become cards to swipe. */
+  .day-track {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .day-step {
+    flex: 0 0 min(80%, 20rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    scroll-snap-align: start;
+  }
+
+  .day-phone {
+    width: min(100%, 15rem);
+  }
+
+  /* The text runs across the full width here, so keep the sun faint behind it. */
+  .day-sun {
+    top: 5rem;
+    opacity: 0.35;
+  }
+
+  .planner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .planner fieldset {
+    grid-column: 1 / -1;
+  }
+
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1272,9 +2089,59 @@ a {
     padding-bottom: 2rem;
   }
 
-  .hero-tree {
-    width: min(100%, 20rem);
+  .living-tree {
+    display: flex;
+    flex-direction: column-reverse;
+    width: min(100%, 24rem);
     margin: 0 auto;
+  }
+
+  /* Tips sit about 36px apart on a phone. */
+  .tree-tip a {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /* The line above the tree names the lit branch instead; the names stay for screen readers. */
+  .tree-tip span {
+    clip-path: inset(50%);
+  }
+
+  .tree-hint {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    margin-bottom: 1.25rem;
+    color: #d5e4d6;
+    text-align: center;
+  }
+
+  .tree-hint a {
+    padding: 0.55rem 1.1rem;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--forest);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .showcase,
+  .planner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planner-tree {
+    order: -1;
+    position: sticky;
+    top: 4.5rem;
+    z-index: 1;
+    padding-block: 0.75rem;
+    background: var(--forest);
+  }
+
+  .planner-tree svg {
+    width: min(48vw, 13rem);
+    margin-inline: auto;
   }
 
   .feature-rows > li:nth-child(even) > :first-child {
@@ -1298,11 +2165,6 @@ a {
     flex-flow: row wrap;
     justify-content: space-between;
     gap: 0 1rem;
-  }
-
-  .pricing article + article {
-    border-left: 0;
-    border-top: 1px solid var(--line);
   }
 
   .post-list li {
@@ -1329,6 +2191,21 @@ a {
 }
 
 @media (max-width: 520px) {
+  .growing-steps li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+
+  .growing-steps .stage {
+    grid-row: 1 / 3;
+    margin-bottom: 0;
+  }
+
+  .planner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .steps,
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1353,5 +2230,11 @@ a {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

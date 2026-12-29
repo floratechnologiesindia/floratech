@@ -1,10 +1,10 @@
 import CtaBand from '../../components/CtaBand';
 import PageHeader from '../../components/PageHeader';
 import ServiceList from '../../components/ServiceList';
-import { getServices, REVALIDATE_SECONDS } from '../../lib/api';
+import { getServices } from '../../lib/api';
 import { buildDetailMetadata } from '../../lib/seo';
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 60;
 
 export const metadata = buildDetailMetadata({
   path: '/services',

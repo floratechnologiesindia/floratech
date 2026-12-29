@@ -9,6 +9,12 @@ const nextConfig = {
         destination: 'https://www.floratechnologies.in/:path*',
         permanent: true,
       },
+      // Projects taken off the site (RETIRED in lib/portfolio.js).
+      {
+        source: '/portfolio/:slug(rbs-silver-jewellery|theeng-student-portal|nutrifreaks-crm)',
+        destination: '/portfolio',
+        permanent: false,
+      },
     ];
   },
   images: {

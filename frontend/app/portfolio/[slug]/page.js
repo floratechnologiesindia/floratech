@@ -4,11 +4,12 @@ import Link from 'next/link';
 import CtaBand from '../../../components/CtaBand';
 import JsonLd from '../../../components/JsonLd';
 import PageHeader from '../../../components/PageHeader';
-import { getPortfolioBySlug, getPortfolioList, REVALIDATE_SECONDS } from '../../../lib/api';
+import SharedShot from '../../../components/SharedShot';
+import { getPortfolioBySlug, getPortfolioList } from '../../../lib/api';
 import { presentCase, sectorLabel } from '../../../lib/portfolio';
 import { buildDetailMetadata, getSiteUrl, portfolioCaseJsonLd } from '../../../lib/seo';
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const list = await getPortfolioList();
@@ -16,7 +17,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const found = await getPortfolioBySlug(params.slug);
+  const { slug } = await params;
+  const found = await getPortfolioBySlug(slug);
   if (!found) return { title: 'Case study not found | Flora Technologies', robots: { index: false } };
   const item = presentCase(found);
   return buildDetailMetadata({
@@ -32,7 +34,8 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function PortfolioDetail({ params }) {
-  const [found, list] = await Promise.all([getPortfolioBySlug(params.slug), getPortfolioList()]);
+  const { slug } = await params;
+  const [found, list] = await Promise.all([getPortfolioBySlug(slug), getPortfolioList()]);
   if (!found) return notFound();
 
   const item = presentCase(found);
@@ -61,16 +64,18 @@ export default async function PortfolioDetail({ params }) {
       <section className="section">
         {item.screenshot && (
           <div className="wrap">
-            <div className="work-shot case-shot">
-              <Image
-                src={item.screenshot}
-                alt={`Home page of the ${item.title} website`}
-                width={1350}
-                height={648}
-                priority
-                sizes="(max-width: 1280px) 100vw, 1184px"
-              />
-            </div>
+            <SharedShot name={item.slug}>
+              <div className="work-shot case-shot">
+                <Image
+                  src={item.screenshot}
+                  alt={`Home page of the ${item.title} website`}
+                  width={1350}
+                  height={648}
+                  preload
+                  sizes="(max-width: 1280px) 100vw, 1184px"
+                />
+              </div>
+            </SharedShot>
           </div>
         )}
         <div className="wrap split split-main">

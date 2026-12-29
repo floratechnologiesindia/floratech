@@ -112,26 +112,6 @@ const portfolio = [
       'Case study: electronics home fittings website and product catalogue for I Cred Technologys in Erode, Tamil Nadu.',
   },
   {
-    title: 'NutriFreaks',
-    slug: 'nutrifreaks-crm',
-    client: 'NutriFreaks',
-    industry: 'Health & Nutrition',
-    imageUrl: '/uploads/portfolio/portfolio-nutrition.jpg',
-    imageAlt: 'NutriFreaks personalized meal plans and nutrition website',
-    summary:
-      'Digital presence for customized meal plans delivered to the doorstep, with consultation booking and nutrition-focused content.\n\nLive site: https://nutrifreaks.com',
-    challenges:
-      'NutriFreaks needed a trustworthy wellness brand site that explains personalized meal plans, dietician follow-ups, and subscription flexibility while converting visitors into consultations.',
-    solution:
-      'Delivered a conversion-oriented website with meal-plan storytelling, free consultation CTAs, education content (facts & myths), and clear journeys for personalized nutrition onboarding.',
-    results:
-      'Prospects can explore plans, book consultations, and understand the NutriFreaks difference online. Live at https://nutrifreaks.com.',
-    tags: ['website', 'nutrition', 'crm'],
-    metaTitle: 'NutriFreaks | Flora Technologies Portfolio',
-    metaDescription:
-      'Case study: personalized meal-plan and nutrition website for NutriFreaks.',
-  },
-  {
     title: 'EngLeash Academy',
     slug: 'engleash-academy-lms',
     client: 'EngLeash Academy',
@@ -190,46 +170,6 @@ const portfolio = [
     metaTitle: 'ExamsDaily | Flora Technologies Portfolio',
     metaDescription:
       'Case study: competitive exam preparation platform for ExamsDaily with courses, mocks, and test series.',
-  },
-  {
-    title: 'RBS Silver Jewellery',
-    slug: 'rbs-silver-jewellery',
-    client: 'RBS Silver Jewellery',
-    industry: 'MSME',
-    imageUrl: '/uploads/portfolio/portfolio-rbssilver.jpg',
-    imageAlt: 'RBS Silver Jewellery e-commerce and collection showcase',
-    summary:
-      'Digital storefront for a Ramanathapuram silver and spiritual jewellery brand covering collections, products, and savings plans.\n\nLive site: https://rbssilver.in',
-    challenges:
-      'The jeweller needed an elegant online catalogue that builds trust around purity, showcases silver and GP collections, and supports local customer discovery.',
-    solution:
-      'Built a brand website with featured pieces, collections, product browsing, about story, and clear positioning for silver ornaments, spiritual malas, and gold-plated silver jewellery.',
-    results:
-      'Customers can explore collections and understand the brand’s five-year local trust story online. Live at https://rbssilver.in.',
-    tags: ['ecommerce', 'jewellery', 'msme'],
-    metaTitle: 'RBS Silver Jewellery | Flora Technologies Portfolio',
-    metaDescription:
-      'Case study: silver jewellery website and collections experience for RBS Silver Jewellery, Ramanathapuram.',
-  },
-  {
-    title: 'TheEng Student Portal',
-    slug: 'theeng-student-portal',
-    client: 'TheEng',
-    industry: 'Education',
-    imageUrl: '/uploads/portfolio/portfolio-theeng.jpg',
-    imageAlt: 'TheEng student courses, quizzes, and TET/TRB learning portal',
-    summary:
-      'Learning platform for students and teachers with courses, tests, quizzes, and educator tracks such as TET/TRB.\n\nLive site: https://theeng.in',
-    challenges:
-      'TheEng needed a structured student portal where learners practice by class/subject while teachers follow TET/TRB-focused learning tracks.',
-    solution:
-      'Delivered a courses–tests–quizzes portal with student workspaces, teacher tracks, login, and measurable practice flows for school and educator preparation.',
-    results:
-      'Students and teachers can enrol, practise, and track learning in one portal. Live at https://theeng.in.',
-    tags: ['lms', 'education', 'saas'],
-    metaTitle: 'TheEng Student Portal | Flora Technologies Portfolio',
-    metaDescription:
-      'Case study: student and TET/TRB learning portal for TheEng with courses, tests, and quizzes.',
   },
   {
     title: 'NGPM & SMPM Trust',

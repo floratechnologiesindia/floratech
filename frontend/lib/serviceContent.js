@@ -14,7 +14,7 @@ export const serviceContent = {
     navLabel: 'Website development',
     metaTitle: 'Website development for small businesses in India',
     metaDescription:
-      'Fast, mobile-friendly business websites with SEO built in and content you can edit yourself. Packages start at ₹45,000. Book a free consultation.',
+      'Fast, mobile-friendly business websites with SEO built in and content you can edit yourself. Book a free consultation.',
     body: [
       'A good business website answers three questions quickly: what you do, whether you can be trusted, and how to get in touch. We plan the pages around those questions before we design anything.',
       'You get a site that works well on a phone, loads quickly and has the search basics in place from the first day. If you want to update text, products or news yourself, we set up an admin panel for it.',
@@ -27,10 +27,10 @@ export const serviceContent = {
       },
       {
         q: 'How much does a business website cost?',
-        a: 'Our Starter package is ₹45,000 and covers a business website with core pages, a contact form and hosting guidance. The Growth package, at ₹95,000, adds SEO, CRM integration and analytics.',
+        a: 'It depends on the pages and features you need. The Starter plan covers a business website with core pages, a contact form and hosting guidance, and Growth adds SEO, CRM integration and analytics. We can also put together a custom plan. You get a quote after a free consultation.',
       },
     ],
-    work: ['icred-technologys', 'nutrifreaks-crm', 'ngpm-smpm-trust'],
+    work: ['harini-air-cool-zone', 'dinesh-associates', 'option-bigboss', 'icred-technologys', 'ngpm-smpm-trust'],
   },
   'ecommerce-development': {
     // [text seeded into the CMS, wording to show instead]
@@ -58,7 +58,7 @@ export const serviceContent = {
         a: 'Yes. A catalogue with enquiry buttons is a sensible first step, and we can build it so that checkout can be added when you need it.',
       },
     ],
-    work: ['rbs-silver-jewellery', 'icred-technologys'],
+    work: ['icred-technologys'],
   },
   'crm-lms-saas-platforms': {
     // [text seeded into the CMS, wording to show instead]
@@ -86,7 +86,7 @@ export const serviceContent = {
         a: 'Usually, yes. If a tool offers an API, we can exchange data with it.',
       },
     ],
-    work: ['examsdaily', 'theeng-student-portal'],
+    work: ['examsdaily'],
   },
   'lms-crm-enterprise-platforms': {
     // [text seeded into the CMS, wording to show instead]
@@ -114,7 +114,7 @@ export const serviceContent = {
         a: 'Yes. Each role gets its own permissions, so students, teachers and administrators see only what they need.',
       },
     ],
-    work: ['examsdaily', 'engleash-academy-lms', 'theeng-student-portal'],
+    work: ['examsdaily', 'engleash-academy-lms'],
   },
   'ai-chatbot-solutions': {
     // [text seeded into the CMS, wording to show instead]

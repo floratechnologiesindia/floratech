@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { sectorLabel } from '../lib/portfolio';
+import VisitLink from './VisitLink';
 
 /** Client projects as a ruled index. The whole row links to the case study. Takes items from presentCase(). */
 export default function WorkIndex({ items, headingLevel: Heading = 'h3' }) {
@@ -13,12 +14,7 @@ export default function WorkIndex({ items, headingLevel: Heading = 'h3' }) {
           <p className="work-summary">{item.summary}</p>
           <p className="work-meta">
             <span>{sectorLabel(item.industry)}</span>
-            {item.liveUrl && (
-              <a href={item.liveUrl} target="_blank" rel="noopener">
-                {item.liveHost}
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            )}
+            {item.liveUrl && <VisitLink url={item.liveUrl} host={item.liveHost} />}
           </p>
         </li>
       ))}

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { PLAN_STORAGE_KEY } from '../lib/planner';
 
 const SERVICE_OPTIONS = [
   { value: 'Static & Dynamic Websites', label: 'Static & Dynamic Websites' },
@@ -29,6 +30,20 @@ function apiBase() {
 export default function ContactForm() {
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
+  const formRef = useRef(null);
+
+  // Start from the choices made in the home page planner, if there are any.
+  useEffect(() => {
+    try {
+      const plan = JSON.parse(sessionStorage.getItem(PLAN_STORAGE_KEY));
+      if (!plan) return;
+      const { service, message: text } = formRef.current;
+      if (!text.value) text.value = plan.message;
+      if (!service.value) service.value = plan.service;
+    } catch {
+      // Storage is blocked or unreadable: leave the form empty.
+    }
+  }, []);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -59,6 +74,11 @@ export default function ContactForm() {
       setStatus('success');
       setMessage('Thank you. We have your message and will get back to you.');
       form.reset();
+      try {
+        sessionStorage.removeItem(PLAN_STORAGE_KEY);
+      } catch {
+        // Nothing was stored.
+      }
     } catch (err) {
       setStatus('error');
       const isNetwork =
@@ -73,7 +93,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form ref={formRef} className="contact-form" onSubmit={handleSubmit}>
       <label>
         Name
         <input type="text" name="name" required autoComplete="name" />

@@ -1,17 +1,23 @@
 import Link from 'next/link';
+import AivertDemo from '../components/AivertDemo';
+import ClassboDay from '../components/ClassboDay';
 import CtaBand from '../components/CtaBand';
 import FaqList from '../components/FaqList';
-import ProductGallery from '../components/ProductGallery';
+import GrowingSteps from '../components/GrowingSteps';
+import LivingTree from '../components/LivingTree';
+import ProjectPlanner from '../components/ProjectPlanner';
 import ServiceList from '../components/ServiceList';
+import VisitLink from '../components/VisitLink';
 import WorkGallery from '../components/WorkGallery';
 import WorkIndex from '../components/WorkIndex';
-import { getPortfolioList, getServices, REVALIDATE_SECONDS } from '../lib/api';
+import { getPortfolioList, getServices } from '../lib/api';
 import { arrangeCases } from '../lib/portfolio';
-import { products } from '../lib/products';
+import { getProductBySlug } from '../lib/products';
+import { serviceLabel } from '../lib/serviceContent';
 import { industries, pricingPackages } from '../lib/siteData';
 import { buildDetailMetadata } from '../lib/seo';
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 60;
 
 export const metadata = buildDetailMetadata({
   path: '/',
@@ -19,6 +25,24 @@ export const metadata = buildDetailMetadata({
   description:
     'Flora Technologies builds websites, online stores, learning platforms and AI chatbots for small businesses, educators and researchers in India. Free consultation.',
 });
+
+const classbo = getProductBySlug('classbo');
+const aivert = getProductBySlug('aivert');
+
+/** Where each tip of the hero tree leads, from left to right. A string is a service slug. */
+const treeLinks = [
+  'static-dynamic-websites',
+  'ecommerce-development',
+  'lms-crm-enterprise-platforms',
+  'crm-lms-saas-platforms',
+  'ai-chatbot-solutions',
+  'digital-marketing-seo',
+  { href: '/products/aivert', label: 'AiVert, our WhatsApp workspace' },
+  { href: '/portfolio', label: 'Our work' },
+  { href: '/products/classbo', label: 'Classbo, our coaching app' },
+  'phd-scientist-portfolio-websites',
+  'blockchain-solutions',
+];
 
 const steps = [
   { title: 'Talk', text: 'A free consultation about your business, your customers and what you want the project to do.' },
@@ -49,6 +73,13 @@ const faqs = [
 export default async function HomePage() {
   const [services, portfolio] = await Promise.all([getServices(), getPortfolioList()]);
   const { shown, rest } = arrangeCases(portfolio);
+  const treeItems = treeLinks
+    .map((link) => {
+      if (typeof link !== 'string') return link;
+      const service = services.find((s) => s.slug === link);
+      return service && { href: `/services/${service.slug}`, label: serviceLabel(service) };
+    })
+    .filter(Boolean);
 
   return (
     <>
@@ -69,7 +100,7 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="hero-tree" aria-hidden="true" />
+          <LivingTree items={treeItems} />
         </div>
       </section>
 
@@ -79,11 +110,40 @@ export default async function HomePage() {
             <h2>Our own products</h2>
             <p>Software we build and run ourselves, ready to use without a custom project.</p>
           </div>
-          <ProductGallery items={products} />
+          <div className="showcase">
+            <div>
+              <p className="kicker">{aivert.kind}</p>
+              <h3>{aivert.name}: try it right here</h3>
+              <p>{aivert.summary} Send a message as if you were the customer, and see how a business replies.</p>
+              <div className="actions">
+                <Link href="/products/aivert" className="button button-primary">
+                  See how AiVert works
+                </Link>
+                <VisitLink url={aivert.url} host={aivert.host} className="button button-outline" />
+              </div>
+            </div>
+            <AivertDemo conversations={aivert.features.filter((f) => f.chat?.[0].from === 'customer')} />
+          </div>
         </div>
       </section>
 
-      <section className="section section-ruled">
+      <section>
+        <ClassboDay items={classbo.examples.items}>
+          <div className="day-intro">
+            <p className="kicker">{classbo.kind}</p>
+            <h3>A day with {classbo.name}</h3>
+            <p>{classbo.summary}</p>
+            <div className="actions">
+              <Link href="/products/classbo" className="button button-primary">
+                See how Classbo works
+              </Link>
+              <VisitLink url={classbo.url} host={classbo.host} className="button button-outline" />
+            </div>
+          </div>
+        </ClassboDay>
+      </section>
+
+      <section className="section">
         <div className="wrap">
           <div className="section-head">
             <h2>Work you can visit</h2>
@@ -128,14 +188,17 @@ export default async function HomePage() {
           <div className="section-head">
             <h2>How a project runs</h2>
           </div>
-          <ol className="steps">
-            {steps.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <GrowingSteps steps={steps} />
+        </div>
+      </section>
+
+      <section className="section section-dark" id="plan">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Grow your project</h2>
+            <p>Pick what you need. Each choice grows a branch, and we suggest the closest plan.</p>
+          </div>
+          <ProjectPlanner />
         </div>
       </section>
 

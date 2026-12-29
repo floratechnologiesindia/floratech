@@ -95,7 +95,7 @@ export default async function RootLayout({ children }) {
         <header className="site-header">
           <div className="wrap site-header-inner">
             <Link href="/" className="brand" aria-label="Flora Technologies, home">
-              <Image src="/flora-logo-only.svg" alt="" width={44} height={42} priority unoptimized />
+              <Image src="/flora-logo-only.svg" alt="" width={44} height={42} preload unoptimized />
               <span className="brand-name">
                 Flora <span>Technologies</span>
               </span>

@@ -4,19 +4,20 @@ import CtaBand from '../../../components/CtaBand';
 import PageHeader from '../../../components/PageHeader';
 import ServiceList from '../../../components/ServiceList';
 import WorkIndex from '../../../components/WorkIndex';
-import { getPortfolioList, getServices, REVALIDATE_SECONDS } from '../../../lib/api';
+import { getPortfolioList, getServices } from '../../../lib/api';
 import { presentCase } from '../../../lib/portfolio';
 import { getIndustryBySlug, industries } from '../../../lib/siteData';
 import { buildDetailMetadata } from '../../../lib/seo';
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const item = getIndustryBySlug(params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const item = getIndustryBySlug(slug);
   if (!item) return { title: 'Page not found | Flora Technologies', robots: { index: false } };
   return buildDetailMetadata({
     path: `/industries/${item.slug}`,
@@ -27,7 +28,8 @@ export function generateMetadata({ params }) {
 }
 
 export default async function IndustryDetail({ params }) {
-  const item = getIndustryBySlug(params.slug);
+  const { slug } = await params;
+  const item = getIndustryBySlug(slug);
   if (!item) return notFound();
 
   const [allServices, portfolio] = await Promise.all([getServices(), getPortfolioList()]);

@@ -1,14 +1,15 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import { body, validationResult } from 'express-validator';
+import { asyncRoute } from '../middleware/asyncRoute.js';
 import Admin from '../models/Admin.js';
 
 const router = express.Router();
 
 router.post('/login',
-  body('email').isEmail(),
-  body('password').isLength({ min: 6 }),
-  async (req, res) => {
+  body('email').isString().bail().isEmail(),
+  body('password').isString().bail().isLength({ min: 6 }),
+  asyncRoute(async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).json({ errors: errors.array() });
@@ -23,7 +24,7 @@ router.post('/login',
 
     const token = jwt.sign({ id: admin._id, email: admin.email }, process.env.JWT_SECRET, { expiresIn: '8h' });
     return res.json({ token, admin: { email: admin.email } });
-  }
+  })
 );
 
 export default router;

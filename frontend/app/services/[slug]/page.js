@@ -6,13 +6,13 @@ import JsonLd from '../../../components/JsonLd';
 import PageHeader from '../../../components/PageHeader';
 import ProductGallery from '../../../components/ProductGallery';
 import WorkIndex from '../../../components/WorkIndex';
-import { getPortfolioList, getServiceBySlug, getServices, REVALIDATE_SECONDS } from '../../../lib/api';
+import { getPortfolioList, getServiceBySlug, getServices } from '../../../lib/api';
 import { presentCase } from '../../../lib/portfolio';
 import { getProductsForService } from '../../../lib/products';
 import { buildDetailMetadata, getSiteUrl, serviceJsonLd } from '../../../lib/seo';
 import { getServiceContent, orderServices, serviceLabel } from '../../../lib/serviceContent';
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const list = await getServices();
@@ -20,7 +20,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const service = await getServiceBySlug(params.slug);
+  const { slug } = await params;
+  const service = await getServiceBySlug(slug);
   if (!service) return { title: 'Service not found | Flora Technologies', robots: { index: false } };
   const content = getServiceContent(service.slug);
   // Titles written in the admin panel win over the ones in code.
@@ -35,8 +36,9 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ServiceDetail({ params }) {
+  const { slug } = await params;
   const [service, services, portfolio] = await Promise.all([
-    getServiceBySlug(params.slug),
+    getServiceBySlug(slug),
     getServices(),
     getPortfolioList(),
   ]);

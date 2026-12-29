@@ -3,12 +3,12 @@ import Image from 'next/image';
 import CtaBand from '../../../components/CtaBand';
 import JsonLd from '../../../components/JsonLd';
 import PageHeader from '../../../components/PageHeader';
-import { getBlogBySlug, getBlogPosts, REVALIDATE_SECONDS } from '../../../lib/api';
+import { getBlogBySlug, getBlogPosts } from '../../../lib/api';
 import { formatDate } from '../../../lib/formatDate';
 import { blogPostingJsonLd, buildDetailMetadata, getSiteUrl } from '../../../lib/seo';
 import { sanitizeBlogHtml } from '../../../lib/sanitizeBlogHtml';
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -16,7 +16,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const post = await getBlogBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getBlogBySlug(slug);
   if (!post) return { title: 'Article not found | Flora Technologies', robots: { index: false } };
   return buildDetailMetadata({
     path: `/blog/${post.slug}`,
@@ -34,7 +35,8 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function BlogDetail({ params }) {
-  const post = await getBlogBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getBlogBySlug(slug);
   if (!post) return notFound();
 
   return (
@@ -63,7 +65,7 @@ export default async function BlogDetail({ params }) {
                   src={post.featuredImage}
                   alt={post.featuredImageAlt}
                   fill
-                  priority
+                  preload
                   sizes="(max-width: 800px) 100vw, 760px"
                 />
               </div>

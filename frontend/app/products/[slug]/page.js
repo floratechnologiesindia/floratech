@@ -1,11 +1,13 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import ClassboDay from '../../../components/ClassboDay';
 import CtaBand from '../../../components/CtaBand';
 import FaqList from '../../../components/FaqList';
 import JsonLd from '../../../components/JsonLd';
 import FeatureRows from '../../../components/FeatureRows';
 import PageHeader from '../../../components/PageHeader';
+import SharedShot from '../../../components/SharedShot';
 import { getProductBySlug, products } from '../../../lib/products';
 import { buildDetailMetadata, productJsonLd } from '../../../lib/seo';
 
@@ -13,8 +15,9 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const product = getProductBySlug(params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
   if (!product) return { title: 'Product not found | Flora Technologies', robots: { index: false } };
   return buildDetailMetadata({
     path: `/products/${product.slug}`,
@@ -27,8 +30,9 @@ export function generateMetadata({ params }) {
   });
 }
 
-export default function ProductDetail({ params }) {
-  const product = getProductBySlug(params.slug);
+export default async function ProductDetail({ params }) {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
   if (!product) return notFound();
 
   const others = products.filter((p) => p.slug !== product.slug);
@@ -65,16 +69,18 @@ export default function ProductDetail({ params }) {
 
       <section className="section">
         <div className="wrap">
-          <div className="work-shot case-shot">
-            <Image
-              src={product.screenshot}
-              alt={`Home page of ${product.name}`}
-              width={1350}
-              height={648}
-              priority
-              sizes="(max-width: 1280px) 100vw, 1184px"
-            />
-          </div>
+          <SharedShot name={product.slug}>
+            <div className="work-shot case-shot">
+              <Image
+                src={product.screenshot}
+                alt={`Home page of ${product.name}`}
+                width={1350}
+                height={648}
+                preload
+                sizes="(max-width: 1280px) 100vw, 1184px"
+              />
+            </div>
+          </SharedShot>
         </div>
         <div className="wrap split split-main">
           <div className="prose">
@@ -176,21 +182,31 @@ export default function ProductDetail({ params }) {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>{product.examples.title}</h2>
+      {product.slug === 'classbo' ? (
+        <section>
+          <ClassboDay items={product.examples.items} headingLevel="h3">
+            <div className="section-head">
+              <h2>{product.examples.title}</h2>
+            </div>
+          </ClassboDay>
+        </section>
+      ) : (
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>{product.examples.title}</h2>
+            </div>
+            <ul className="service-list">
+              {product.examples.items.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="service-list">
-            {product.examples.items.map((item) => (
-              <li key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section section-ruled">
         <div className="wrap split">

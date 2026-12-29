@@ -2,11 +2,11 @@ import CtaBand from '../../components/CtaBand';
 import PageHeader from '../../components/PageHeader';
 import WorkGallery from '../../components/WorkGallery';
 import WorkIndex from '../../components/WorkIndex';
-import { getPortfolioList, REVALIDATE_SECONDS } from '../../lib/api';
+import { getPortfolioList } from '../../lib/api';
 import { arrangeCases } from '../../lib/portfolio';
 import { buildDetailMetadata } from '../../lib/seo';
 
-export const revalidate = REVALIDATE_SECONDS;
+export const revalidate = 60;
 
 export const metadata = buildDetailMetadata({
   path: '/portfolio',

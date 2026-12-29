@@ -24,7 +24,7 @@ function PlanCard({ plan, index, custom }) {
         setState('is-growing');
         observer.disconnect();
       },
-      { threshold: 0.25 }
+      { rootMargin: '0px 0px -12% 0px' }
     );
     observer.observe(card);
     return () => observer.disconnect();
